@@ -1,6 +1,6 @@
 # Enabling integration of Python libraries and R packages for combined mass spectrometry data analysis
 
-**Compiled**: Thu Dec 10 07:34:05 2026
+**Compiled**: Thu Dec 10 09:40:15 2026
 
 **Note**: since version 0.99.6 *SpectriPy* uses the newer, recommended
 approach to install and configure required Python libraries (i.e.,
@@ -91,7 +91,7 @@ integration with [*Spectra*](https://)-based workflows in R.
 
 Below we load all required packages. By loading *SpectriPy*, the package
 will evaluate if the required Python libraries (i.e., *matchms* version
-\>= 0.1, *spectrum_utils* version \>= 0.3.2 and *numpy* version \>= 2.2)
+\>= 1.0, *spectrum_utils* version \>= 0.3.2 and *numpy* version \>= 2.2)
 are available. If they are not available, *SpectriPy* will install them
 using functionality from the *reticulate* R package. See section
 [Startup and Python
@@ -168,9 +168,9 @@ than 3 (fragment) peaks.
      ... 34 more variables/columns.
 
     file(s):
-    2c766a7badf7_7861
+    10214f9d111f_7861
     Processing:
-     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 09:40:25 2026] 
 
 This `Spectra` object can now be converted to equivalent data structures
 in Python using the
@@ -342,7 +342,7 @@ equivalent Python `str` data type:
 r.fl
 ```
 
-    '/github/home/.cache/R/ExperimentHub/2c766a7badf7_7861'
+    '/github/home/.cache/R/ExperimentHub/10214f9d111f_7861'
 
 ``` python
 type(r.fl)
@@ -659,9 +659,9 @@ from mzML files:
      ... 34 more variables/columns.
 
     file(s):
-    2c766a7badf7_7861
+    10214f9d111f_7861
     Processing:
-     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 09:40:25 2026] 
 
 This `Spectra` object uses the `MsBackedMzR` backend as data
 representation. We can change the backend of `Spectra` objects using the
@@ -680,8 +680,8 @@ data.
     MSn data (Spectra) with 2243 spectra in a MsBackendPy backend:
     Data stored in the "mzml_p" variable in Python
     Processing:
-     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026]
-     Switch backend from MsBackendMzR to MsBackendPy [Thu Dec 10 07:34:31 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 09:40:25 2026]
+     Switch backend from MsBackendMzR to MsBackendPy [Thu Dec 10 09:40:40 2026] 
 
 This converted all the MS data of the `mzml_r` `Spectra` object to
 Python objects and assigned these to the Python variable with the name
@@ -857,28 +857,28 @@ call.
 `                  pythonVariableName ``=`` ``"sps_p"``,`\
 `                  spectraVariableMapping ``=`` ``mp``)`
 
-    2026-12-10 07:34:32,223:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,224:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,243:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,244:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,245:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,246:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,247:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,248:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,249:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,251:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,252:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,253:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,254:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,255:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,256:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,257:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,281:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,289:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,290:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,298:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,302:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,309:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,380:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,382:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,402:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,403:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,404:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,405:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,406:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,407:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,408:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,409:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,411:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,412:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,413:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,414:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,415:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,416:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,442:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,450:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,451:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,460:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,464:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,472:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
 
 \
 [`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``sps``)`
@@ -941,28 +941,28 @@ MS data to Python.
 \
 `s_mgf`` ``<-`` `[`setBackend`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)`(``s_mgf``, `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``, pythonVariableName ``=`` ``"mgf_data"``)`
 
-    2026-12-10 07:34:32,730:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,731:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,750:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,751:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,752:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,753:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,754:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,757:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,758:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,759:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,760:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,761:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,762:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,763:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,764:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,765:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,788:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,794:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,795:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,805:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,808:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
-    2026-12-10 07:34:32,814:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,799:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,800:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,820:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,821:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,822:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,823:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,825:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,827:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,829:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,830:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,831:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,832:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,833:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,834:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,835:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,837:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,861:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,867:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,868:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,879:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,883:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 09:40:41,889:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
 
 \
 `s_mgf`
@@ -970,7 +970,7 @@ MS data to Python.
     MSn data (Spectra) with 100 spectra in a MsBackendPy backend:
     Data stored in the "mgf_data" variable in Python
     Processing:
-     Switch backend from MsBackendMgf to MsBackendPy [Thu Dec 10 07:34:32 2026] 
+     Switch backend from MsBackendMgf to MsBackendPy [Thu Dec 10 09:40:41 2026] 
 
 Note: the warnings indicate that for some spectra no precursor m/z value
 was defined. These had a precursor m/z of `NA_real_` in R which is
@@ -1373,97 +1373,109 @@ scores = matchms.calculate_scores(
 ```
 
     Calculating similarities:   0%|          | 0/2243 [00:00<?, ?it/s]
-    Calculating similarities:   0%|          | 1/2243 [00:01<41:58,  1.12s/it]
-    Calculating similarities:   1%|1         | 26/2243 [00:01<01:16, 28.96it/s]
-    Calculating similarities:   2%|2         | 51/2243 [00:01<00:36, 59.50it/s]
-    Calculating similarities:   4%|3         | 79/2243 [00:01<00:22, 95.40it/s]
-    Calculating similarities:   5%|4         | 104/2243 [00:01<00:17, 124.03it/s]
-    Calculating similarities:   6%|5         | 131/2243 [00:01<00:13, 154.21it/s]
-    Calculating similarities:   7%|6         | 157/2243 [00:01<00:11, 177.15it/s]
-    Calculating similarities:   8%|8         | 182/2243 [00:01<00:10, 192.00it/s]
-    Calculating similarities:   9%|9         | 207/2243 [00:01<00:10, 202.20it/s]
-    Calculating similarities:  10%|#         | 231/2243 [00:02<00:10, 190.67it/s]
-    Calculating similarities:  11%|#1        | 253/2243 [00:02<00:12, 165.48it/s]
-    Calculating similarities:  12%|#2        | 278/2243 [00:02<00:10, 185.11it/s]
-    Calculating similarities:  13%|#3        | 301/2243 [00:02<00:09, 195.99it/s]
-    Calculating similarities:  14%|#4        | 324/2243 [00:02<00:09, 203.64it/s]
-    Calculating similarities:  16%|#5        | 348/2243 [00:02<00:08, 211.26it/s]
-    Calculating similarities:  17%|#6        | 371/2243 [00:02<00:09, 200.78it/s]
-    Calculating similarities:  18%|#7        | 394/2243 [00:02<00:08, 207.94it/s]
-    Calculating similarities:  19%|#8        | 420/2243 [00:03<00:08, 221.43it/s]
-    Calculating similarities:  20%|#9        | 443/2243 [00:03<00:08, 221.89it/s]
-    Calculating similarities:  21%|##        | 466/2243 [00:03<00:08, 217.22it/s]
-    Calculating similarities:  22%|##1       | 488/2243 [00:03<00:08, 215.77it/s]
-    Calculating similarities:  23%|##2       | 514/2243 [00:03<00:07, 226.43it/s]
-    Calculating similarities:  24%|##4       | 540/2243 [00:03<00:07, 235.50it/s]
-    Calculating similarities:  25%|##5       | 568/2243 [00:03<00:06, 247.81it/s]
-    Calculating similarities:  26%|##6       | 594/2243 [00:03<00:06, 250.66it/s]
-    Calculating similarities:  28%|##7       | 620/2243 [00:03<00:06, 251.23it/s]
-    Calculating similarities:  29%|##8       | 647/2243 [00:03<00:06, 254.07it/s]
-    Calculating similarities:  30%|###       | 675/2243 [00:04<00:06, 260.27it/s]
-    Calculating similarities:  31%|###1      | 702/2243 [00:04<00:06, 254.72it/s]
-    Calculating similarities:  32%|###2      | 728/2243 [00:04<00:06, 247.29it/s]
-    Calculating similarities:  34%|###3      | 753/2243 [00:04<00:06, 234.95it/s]
-    Calculating similarities:  35%|###4      | 777/2243 [00:04<00:06, 226.57it/s]
-    Calculating similarities:  36%|###5      | 800/2243 [00:04<00:06, 218.64it/s]
-    Calculating similarities:  37%|###6      | 824/2243 [00:04<00:06, 223.17it/s]
-    Calculating similarities:  38%|###7      | 848/2243 [00:04<00:06, 225.71it/s]
-    Calculating similarities:  39%|###8      | 871/2243 [00:04<00:06, 225.57it/s]
-    Calculating similarities:  40%|###9      | 895/2243 [00:05<00:05, 227.27it/s]
-    Calculating similarities:  41%|####      | 918/2243 [00:05<00:05, 226.35it/s]
-    Calculating similarities:  42%|####2     | 943/2243 [00:05<00:05, 232.40it/s]
-    Calculating similarities:  43%|####3     | 970/2243 [00:05<00:05, 240.58it/s]
-    Calculating similarities:  44%|####4     | 995/2243 [00:05<00:05, 239.72it/s]
-    Calculating similarities:  45%|####5     | 1019/2243 [00:05<00:05, 238.89it/s]
-    Calculating similarities:  47%|####6     | 1043/2243 [00:05<00:05, 228.99it/s]
-    Calculating similarities:  48%|####7     | 1069/2243 [00:05<00:04, 237.59it/s]
-    Calculating similarities:  49%|####8     | 1093/2243 [00:05<00:05, 229.14it/s]
-    Calculating similarities:  50%|####9     | 1117/2243 [00:06<00:05, 209.69it/s]
-    Calculating similarities:  51%|#####1    | 1144/2243 [00:06<00:04, 224.59it/s]
-    Calculating similarities:  52%|#####2    | 1168/2243 [00:06<00:04, 228.35it/s]
-    Calculating similarities:  53%|#####3    | 1192/2243 [00:06<00:04, 231.57it/s]
-    Calculating similarities:  54%|#####4    | 1219/2243 [00:06<00:04, 242.05it/s]
-    Calculating similarities:  56%|#####5    | 1245/2243 [00:06<00:04, 246.01it/s]
-    Calculating similarities:  57%|#####6    | 1271/2243 [00:06<00:03, 247.55it/s]
-    Calculating similarities:  58%|#####7    | 1298/2243 [00:06<00:03, 252.24it/s]
-    Calculating similarities:  59%|#####9    | 1324/2243 [00:06<00:03, 244.15it/s]
-    Calculating similarities:  60%|######    | 1350/2243 [00:06<00:03, 247.93it/s]
-    Calculating similarities:  61%|######1   | 1376/2243 [00:07<00:03, 247.79it/s]
-    Calculating similarities:  62%|######2   | 1401/2243 [00:07<00:03, 243.41it/s]
-    Calculating similarities:  64%|######3   | 1428/2243 [00:07<00:03, 249.18it/s]
-    Calculating similarities:  65%|######4   | 1453/2243 [00:07<00:03, 239.01it/s]
-    Calculating similarities:  66%|######5   | 1477/2243 [00:07<00:03, 232.30it/s]
-    Calculating similarities:  67%|######6   | 1501/2243 [00:07<00:03, 232.36it/s]
-    Calculating similarities:  68%|######7   | 1525/2243 [00:07<00:03, 232.21it/s]
-    Calculating similarities:  69%|######9   | 1550/2243 [00:07<00:02, 235.91it/s]
-    Calculating similarities:  70%|#######   | 1575/2243 [00:07<00:02, 236.77it/s]
-    Calculating similarities:  71%|#######1  | 1599/2243 [00:07<00:02, 235.24it/s]
-    Calculating similarities:  72%|#######2  | 1624/2243 [00:08<00:02, 237.19it/s]
-    Calculating similarities:  73%|#######3  | 1648/2243 [00:08<00:02, 234.84it/s]
-    Calculating similarities:  75%|#######4  | 1673/2243 [00:08<00:02, 235.84it/s]
-    Calculating similarities:  76%|#######5  | 1699/2243 [00:08<00:02, 240.53it/s]
-    Calculating similarities:  77%|#######6  | 1724/2243 [00:08<00:02, 230.70it/s]
-    Calculating similarities:  78%|#######7  | 1748/2243 [00:08<00:02, 220.88it/s]
-    Calculating similarities:  79%|#######8  | 1771/2243 [00:08<00:02, 221.69it/s]
-    Calculating similarities:  80%|########  | 1795/2243 [00:08<00:01, 224.68it/s]
-    Calculating similarities:  81%|########1 | 1819/2243 [00:08<00:01, 228.65it/s]
-    Calculating similarities:  82%|########2 | 1842/2243 [00:09<00:01, 211.66it/s]
-    Calculating similarities:  83%|########3 | 1864/2243 [00:09<00:01, 194.03it/s]
-    Calculating similarities:  84%|########4 | 1890/2243 [00:09<00:01, 209.59it/s]
-    Calculating similarities:  85%|########5 | 1914/2243 [00:09<00:01, 214.42it/s]
-    Calculating similarities:  86%|########6 | 1936/2243 [00:09<00:01, 210.68it/s]
-    Calculating similarities:  87%|########7 | 1961/2243 [00:09<00:01, 220.10it/s]
-    Calculating similarities:  89%|########8 | 1987/2243 [00:09<00:01, 229.61it/s]
-    Calculating similarities:  90%|########9 | 2014/2243 [00:09<00:00, 240.00it/s]
-    Calculating similarities:  91%|######### | 2041/2243 [00:09<00:00, 246.45it/s]
-    Calculating similarities:  92%|#########2| 2067/2243 [00:10<00:00, 250.29it/s]
-    Calculating similarities:  93%|#########3| 2093/2243 [00:10<00:00, 252.08it/s]
-    Calculating similarities:  94%|#########4| 2119/2243 [00:10<00:00, 248.71it/s]
-    Calculating similarities:  96%|#########5| 2145/2243 [00:10<00:00, 250.87it/s]
-    Calculating similarities:  97%|#########6| 2171/2243 [00:10<00:00, 251.69it/s]
-    Calculating similarities:  98%|#########7| 2198/2243 [00:10<00:00, 255.39it/s]
-    Calculating similarities:  99%|#########9| 2224/2243 [00:10<00:00, 244.97it/s]
-    Calculating similarities: 100%|##########| 2243/2243 [00:10<00:00, 208.41it/s]
+    Calculating similarities:   0%|          | 1/2243 [00:01<37:25,  1.00s/it]
+    Calculating similarities:   1%|1         | 24/2243 [00:01<01:15, 29.46it/s]
+    Calculating similarities:   2%|2         | 45/2243 [00:01<00:38, 56.52it/s]
+    Calculating similarities:   3%|3         | 69/2243 [00:01<00:24, 88.36it/s]
+    Calculating similarities:   4%|4         | 91/2243 [00:01<00:18, 114.76it/s]
+    Calculating similarities:   5%|5         | 113/2243 [00:01<00:15, 137.21it/s]
+    Calculating similarities:   6%|6         | 136/2243 [00:01<00:13, 159.17it/s]
+    Calculating similarities:   7%|7         | 158/2243 [00:01<00:12, 171.01it/s]
+    Calculating similarities:   8%|7         | 179/2243 [00:01<00:11, 179.12it/s]
+    Calculating similarities:   9%|8         | 200/2243 [00:01<00:10, 186.64it/s]
+    Calculating similarities:  10%|9         | 221/2243 [00:02<00:11, 172.52it/s]
+    Calculating similarities:  11%|#         | 240/2243 [00:02<00:13, 153.08it/s]
+    Calculating similarities:  12%|#1        | 262/2243 [00:02<00:11, 169.24it/s]
+    Calculating similarities:  13%|#2        | 284/2243 [00:02<00:10, 182.29it/s]
+    Calculating similarities:  14%|#3        | 304/2243 [00:02<00:10, 184.14it/s]
+    Calculating similarities:  14%|#4        | 325/2243 [00:02<00:10, 189.68it/s]
+    Calculating similarities:  15%|#5        | 346/2243 [00:02<00:09, 193.51it/s]
+    Calculating similarities:  16%|#6        | 366/2243 [00:02<00:10, 182.24it/s]
+    Calculating similarities:  17%|#7        | 385/2243 [00:02<00:10, 180.49it/s]
+    Calculating similarities:  18%|#8        | 407/2243 [00:03<00:09, 190.83it/s]
+    Calculating similarities:  19%|#9        | 428/2243 [00:03<00:09, 195.51it/s]
+    Calculating similarities:  20%|#9        | 448/2243 [00:03<00:09, 195.87it/s]
+    Calculating similarities:  21%|##        | 468/2243 [00:03<00:09, 190.08it/s]
+    Calculating similarities:  22%|##1       | 488/2243 [00:03<00:09, 190.04it/s]
+    Calculating similarities:  23%|##2       | 510/2243 [00:03<00:08, 197.76it/s]
+    Calculating similarities:  24%|##3       | 533/2243 [00:03<00:08, 206.00it/s]
+    Calculating similarities:  25%|##4       | 558/2243 [00:03<00:07, 218.80it/s]
+    Calculating similarities:  26%|##5       | 581/2243 [00:03<00:07, 221.81it/s]
+    Calculating similarities:  27%|##6       | 604/2243 [00:04<00:07, 223.04it/s]
+    Calculating similarities:  28%|##7       | 627/2243 [00:04<00:07, 219.83it/s]
+    Calculating similarities:  29%|##9       | 652/2243 [00:04<00:07, 227.25it/s]
+    Calculating similarities:  30%|###       | 676/2243 [00:04<00:06, 230.84it/s]
+    Calculating similarities:  31%|###1      | 700/2243 [00:04<00:06, 225.86it/s]
+    Calculating similarities:  32%|###2      | 723/2243 [00:04<00:07, 216.53it/s]
+    Calculating similarities:  33%|###3      | 745/2243 [00:04<00:07, 206.94it/s]
+    Calculating similarities:  34%|###4      | 766/2243 [00:04<00:07, 200.75it/s]
+    Calculating similarities:  35%|###5      | 787/2243 [00:04<00:07, 193.18it/s]
+    Calculating similarities:  36%|###5      | 807/2243 [00:05<00:07, 188.64it/s]
+    Calculating similarities:  37%|###6      | 829/2243 [00:05<00:07, 196.77it/s]
+    Calculating similarities:  38%|###7      | 850/2243 [00:05<00:07, 197.73it/s]
+    Calculating similarities:  39%|###8      | 870/2243 [00:05<00:06, 196.59it/s]
+    Calculating similarities:  40%|###9      | 892/2243 [00:05<00:06, 201.36it/s]
+    Calculating similarities:  41%|####      | 913/2243 [00:05<00:06, 193.54it/s]
+    Calculating similarities:  42%|####1     | 937/2243 [00:05<00:06, 204.22it/s]
+    Calculating similarities:  43%|####2     | 959/2243 [00:05<00:06, 206.20it/s]
+    Calculating similarities:  44%|####3     | 983/2243 [00:05<00:05, 214.93it/s]
+    Calculating similarities:  45%|####4     | 1005/2243 [00:05<00:05, 212.30it/s]
+    Calculating similarities:  46%|####5     | 1027/2243 [00:06<00:05, 208.38it/s]
+    Calculating similarities:  47%|####6     | 1048/2243 [00:06<00:05, 202.46it/s]
+    Calculating similarities:  48%|####7     | 1071/2243 [00:06<00:05, 208.31it/s]
+    Calculating similarities:  49%|####8     | 1092/2243 [00:06<00:05, 200.82it/s]
+    Calculating similarities:  50%|####9     | 1113/2243 [00:06<00:06, 186.29it/s]
+    Calculating similarities:  51%|#####     | 1135/2243 [00:06<00:05, 195.26it/s]
+    Calculating similarities:  52%|#####1    | 1157/2243 [00:06<00:05, 201.44it/s]
+    Calculating similarities:  53%|#####2    | 1178/2243 [00:06<00:05, 202.01it/s]
+    Calculating similarities:  54%|#####3    | 1202/2243 [00:06<00:04, 211.20it/s]
+    Calculating similarities:  55%|#####4    | 1227/2243 [00:07<00:04, 219.97it/s]
+    Calculating similarities:  56%|#####5    | 1250/2243 [00:07<00:04, 221.83it/s]
+    Calculating similarities:  57%|#####6    | 1273/2243 [00:07<00:04, 220.89it/s]
+    Calculating similarities:  58%|#####7    | 1296/2243 [00:07<00:04, 223.28it/s]
+    Calculating similarities:  59%|#####8    | 1319/2243 [00:07<00:04, 213.34it/s]
+    Calculating similarities:  60%|#####9    | 1343/2243 [00:07<00:04, 218.55it/s]
+    Calculating similarities:  61%|######    | 1366/2243 [00:07<00:03, 220.01it/s]
+    Calculating similarities:  62%|######1   | 1389/2243 [00:07<00:03, 217.81it/s]
+    Calculating similarities:  63%|######2   | 1411/2243 [00:07<00:03, 213.32it/s]
+    Calculating similarities:  64%|######3   | 1434/2243 [00:07<00:03, 216.80it/s]
+    Calculating similarities:  65%|######4   | 1456/2243 [00:08<00:03, 207.17it/s]
+    Calculating similarities:  66%|######5   | 1477/2243 [00:08<00:03, 200.70it/s]
+    Calculating similarities:  67%|######6   | 1499/2243 [00:08<00:03, 203.76it/s]
+    Calculating similarities:  68%|######7   | 1520/2243 [00:08<00:03, 203.94it/s]
+    Calculating similarities:  69%|######8   | 1541/2243 [00:08<00:03, 203.90it/s]
+    Calculating similarities:  70%|######9   | 1562/2243 [00:08<00:03, 205.18it/s]
+    Calculating similarities:  71%|#######   | 1583/2243 [00:08<00:03, 200.55it/s]
+    Calculating similarities:  72%|#######1  | 1607/2243 [00:08<00:03, 210.45it/s]
+    Calculating similarities:  73%|#######2  | 1629/2243 [00:08<00:02, 206.54it/s]
+    Calculating similarities:  74%|#######3  | 1651/2243 [00:09<00:02, 208.35it/s]
+    Calculating similarities:  75%|#######4  | 1673/2243 [00:09<00:02, 207.64it/s]
+    Calculating similarities:  76%|#######5  | 1696/2243 [00:09<00:02, 213.63it/s]
+    Calculating similarities:  77%|#######6  | 1719/2243 [00:09<00:02, 217.11it/s]
+    Calculating similarities:  78%|#######7  | 1741/2243 [00:09<00:02, 217.88it/s]
+    Calculating similarities:  79%|#######8  | 1763/2243 [00:09<00:02, 212.14it/s]
+    Calculating similarities:  80%|#######9  | 1785/2243 [00:09<00:02, 206.39it/s]
+    Calculating similarities:  81%|########  | 1806/2243 [00:09<00:02, 205.57it/s]
+    Calculating similarities:  81%|########1 | 1827/2243 [00:09<00:02, 203.77it/s]
+    Calculating similarities:  82%|########2 | 1848/2243 [00:10<00:02, 183.85it/s]
+    Calculating similarities:  83%|########3 | 1867/2243 [00:10<00:02, 174.31it/s]
+    Calculating similarities:  84%|########4 | 1890/2243 [00:10<00:01, 187.61it/s]
+    Calculating similarities:  85%|########5 | 1913/2243 [00:10<00:01, 196.94it/s]
+    Calculating similarities:  86%|########6 | 1934/2243 [00:10<00:01, 185.54it/s]
+    Calculating similarities:  87%|########7 | 1957/2243 [00:10<00:01, 196.26it/s]
+    Calculating similarities:  88%|########8 | 1979/2243 [00:10<00:01, 202.76it/s]
+    Calculating similarities:  89%|########9 | 2003/2243 [00:10<00:01, 212.06it/s]
+    Calculating similarities:  90%|######### | 2027/2243 [00:10<00:00, 217.75it/s]
+    Calculating similarities:  91%|#########1| 2050/2243 [00:11<00:00, 220.13it/s]
+    Calculating similarities:  92%|#########2| 2073/2243 [00:11<00:00, 222.71it/s]
+    Calculating similarities:  93%|#########3| 2096/2243 [00:11<00:00, 222.00it/s]
+    Calculating similarities:  94%|#########4| 2119/2243 [00:11<00:00, 217.43it/s]
+    Calculating similarities:  95%|#########5| 2142/2243 [00:11<00:00, 220.78it/s]
+    Calculating similarities:  97%|#########6| 2165/2243 [00:11<00:00, 221.46it/s]
+    Calculating similarities:  98%|#########7| 2189/2243 [00:11<00:00, 225.18it/s]
+    Calculating similarities:  99%|#########8| 2212/2243 [00:11<00:00, 222.11it/s]
+    Calculating similarities: 100%|#########9| 2235/2243 [00:11<00:00, 216.07it/s]
+    Calculating similarities: 100%|##########| 2243/2243 [00:11<00:00, 188.64it/s]
 
 ``` python
 

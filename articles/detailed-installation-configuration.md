@@ -46,7 +46,7 @@ automatic setup. In this case, however, the user **must** first install
 the required Python libraries manually in that local environment. The
 required libraries are:
 
-- [*matchms*](https://github.com/matchms) 0.31
+- [*matchms*](https://github.com/matchms) 1.0
 - [*spectrum_utils*](https://github.com/bittremieux-lab/spectrum_utils)
   0.3.2
 - *numpy* 2.2.0
@@ -333,7 +333,7 @@ and available in that Python environment, as *SpectriPy* respectively
 [`py_require()`](https://rstudio.github.io/reticulate/reference/py_require.html)
 functionality will be bypassed. These Python libraries are:
 
-- *matchms* \>= 0.31
+- *matchms* \>= 1.0
 - *spectrum_utils* \>= 0.3.2
 - *numpy* \>= 2.2.0
 
