@@ -25,14 +25,17 @@
 #'   solution (as with the `CosineHungarian` algorithm). In practice this
 #'   will rarely affect similarity scores notably, in particular for smaller
 #'   tolerances. The algorithm can be configured with parameters `tolerance`,
-#'   `mz_power` and `intensity_power` (see parameter description for more
-#'   details). See also
+#'   `mz_power` and `intensity_power`, `noise_cutoff`, `remove_precursor` and
+#'   `offset_to_precursor` (see parameter description for more details). The
+#'   last 3 parameters were introduced with *matchms* version 1.0.
+#'   See also
 #'   [matchms CosineGreedy](https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineGreedy.html) for more information.
 #'
 #' - `CosineHungarian()`: calculate the *cosine similarity score* as with
 #'   `CosineGreedy`, but using the Hungarian algorithm to find the best
 #'   matching peaks between the compared spectra. The algorithm can be
-#'   configured with parameters `tolerance`, `mz_power` and `intensity_power`
+#'   configured with parameters `tolerance`, `mz_power` and `intensity_power`,
+#'   `noise_cutoff`, `remove_precursor` and `offset_to_precursor`
 #'   (see parameter description for more details). See also
 #'   [matchms CosingHungarian](https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineHungarian.html) for more information.
 #'
@@ -89,11 +92,25 @@
 #'   not depend on the m/z ratios.
 #'
 #' @param ignore_peaks_above_precursor For `NeutralLossesCosine()`:
-#'   `logical(1)`: if `TRUE` (the default), peaks with m/z values larger than
-#'   the precursor m/z are ignored.
+#'   **deprecated** `logical(1)`: if `TRUE` (the default), peaks with m/z
+#'   values larger than the precursor m/z are ignored. This parameter is
+#'   replaced with `remove_precursor`. The value of parameter
+#'   `ignore_peaks_above_precursor` is passed to the `remove_precursor`
+#'   parameter.
 #'
 #' @param intensity_power `numeric(1)`: the power to raise intensity to in the
 #'   cosine function. The default is 1.
+#'
+#' @param noise_cutoff `numeric(1)` with the minimum relative intensity for a
+#'   peak to be considered. Default is `noise_cutoff = 0.01`.
+#'
+#' @param remove_precursor `logical(1)` whether to remove
+#'   peaks with m/z values larger than the precursor m/z (plus
+#'   `offset_to_precursor`). Default is `remove_precursor = TRUE`.
+#'
+#' @param offset_to_precursor `numeric(1)` defining the
+#'   offset to add to the precursor m/z when removing peaks (see parameter
+#'   `remove_precursor`). Defaults to `offset_to_precursor = -1.6`.
 #'
 #' @param ... ignored.
 #'
@@ -159,20 +176,27 @@ setGeneric("compareSpectriPy", function(x, y, param, ...) {
 setClass(
     "CosineGreedy",
     slots = c(
-        tolerance = "numeric", mzPower = "numeric", intensityPower = "numeric"
+        tolerance = "numeric", mzPower = "numeric", intensityPower = "numeric",
+        noiseCutoff = "numeric", removePrecursor = "logical",
+        offsetToPrecursor = "numeric"
     ),
-    prototype = prototype(tolerance = 0.1, mzPower = 0.0, intensityPower = 1.0),
+    prototype = prototype(tolerance = 0.1, mzPower = 0.0, intensityPower = 1.0,
+                          noiseCutoff = 0.01, removePrecursor = TRUE,
+                          offsetToPrecursor = -1.6),
     validity = function(object) {
         msg <- NULL
-        if (length(object@tolerance) != 1 || object@tolerance < 0) {
+        if (length(object@tolerance) != 1 || object@tolerance < 0)
             msg <- c("'tolerance' has to be a positive number of length 1")
-        }
-        if (length(object@mzPower) != 1) {
+        if (length(object@mzPower) != 1)
             msg <- c(msg, "'mz_power' has to be a number of length 1")
-        }
-        if (length(object@intensityPower) != 1) {
+        if (length(object@intensityPower) != 1)
             msg <- c(msg, "'intensity_power' has to be a number of length 1")
-        }
+        if (length(object@noiseCutoff) != 1)
+            msg <- c(msg, "'noise_cutoff' has to be a number of length 1")
+        if (length(object@removePrecursor) != 1)
+            msg <- c(msg, "'remove_precursor' has to be a number of length 1")
+        if (length(object@offsetToPrecursor) != 1)
+            msg <- c(msg,"'offset_to_precursor' has to be a number of length 1")
         msg
     }
 )
@@ -214,11 +238,15 @@ setClass(
 #'
 #' @export
 CosineGreedy <- function(tolerance = 0.1, mz_power = 0.0,
-                         intensity_power = 1.0) {
+                         intensity_power = 1.0, noise_cutoff = 0.01,
+                         remove_precursor = TRUE, offset_to_precursor = -1.6) {
     new("CosineGreedy",
         tolerance = as.numeric(tolerance),
         mzPower = as.numeric(mz_power),
-        intensityPower = as.numeric(intensity_power)
+        intensityPower = as.numeric(intensity_power),
+        noiseCutoff = as.numeric(noise_cutoff),
+        removePrecursor = remove_precursor,
+        offsetToPrecursor = offset_to_precursor
         )
 }
 
@@ -226,11 +254,16 @@ CosineGreedy <- function(tolerance = 0.1, mz_power = 0.0,
 #'
 #' @export
 CosineHungarian <- function(tolerance = 0.1, mz_power = 0.0,
-                            intensity_power = 1.0) {
+                            intensity_power = 1.0, noise_cutoff = 0.01,
+                            remove_precursor = TRUE,
+                            offset_to_precursor = -1.6) {
     new("CosineHungarian",
         tolerance = as.numeric(tolerance),
         mzPower = as.numeric(mz_power),
-        intensityPower = as.numeric(intensity_power)
+        intensityPower = as.numeric(intensity_power),
+        noiseCutoff = as.numeric(noise_cutoff),
+        removePrecursor = remove_precursor,
+        offsetToPrecursor = offset_to_precursor
     )
 }
 
@@ -238,20 +271,25 @@ CosineHungarian <- function(tolerance = 0.1, mz_power = 0.0,
 #'
 #' @export
 ModifiedCosine <- function(tolerance = 0.1, mz_power = 0.0,
-                           intensity_power = 1.0) {
+                           intensity_power = 1.0, ...) {
     message("'ModifiedCosine' is deprecated! Using 'ModifiedCosineHungarian'")
-    ModifiedCosineHungarian(tolerance, mz_power, intensity_power)
+    ModifiedCosineHungarian(tolerance, mz_power, intensity_power, ...)
 }
 
 #' @rdname compareSpectriPy
 #'
 #' @export
 ModifiedCosineHungarian <- function(tolerance = 0.1, mz_power = 0.0,
-                                    intensity_power = 1.0) {
+                                    intensity_power = 1.0, noise_cutoff = 0.01,
+                                    remove_precursor = TRUE,
+                                    offset_to_precursor = -1.6) {
     new("ModifiedCosineHungarian",
         tolerance = as.numeric(tolerance),
         mzPower = as.numeric(mz_power),
-        intensityPower = as.numeric(intensity_power)
+        intensityPower = as.numeric(intensity_power),
+        noiseCutoff = as.numeric(noise_cutoff),
+        removePrecursor = remove_precursor,
+        offsetToPrecursor = offset_to_precursor
     )
 }
 
@@ -259,11 +297,16 @@ ModifiedCosineHungarian <- function(tolerance = 0.1, mz_power = 0.0,
 #'
 #' @export
 ModifiedCosineGreedy <- function(tolerance = 0.1, mz_power = 0.0,
-                                 intensity_power = 1.0) {
+                                 intensity_power = 1.0, noise_cutoff = 0.01,
+                                 remove_precursor = TRUE,
+                                 offset_to_precursor = -1.6) {
     new("ModifiedCosineGreedy",
         tolerance = as.numeric(tolerance),
         mzPower = as.numeric(mz_power),
-        intensityPower = as.numeric(intensity_power)
+        intensityPower = as.numeric(intensity_power),
+        noiseCutoff = as.numeric(noise_cutoff),
+        removePrecursor = remove_precursor,
+        offsetToPrecursor = offset_to_precursor
         )
 }
 
@@ -271,14 +314,18 @@ ModifiedCosineGreedy <- function(tolerance = 0.1, mz_power = 0.0,
 #'
 #' @export
 NeutralLossesCosine <- function(tolerance = 0.1, mz_power = 0.0,
-                                intensity_power = 1.0,
-                                ignore_peaks_above_precursor = TRUE) {
+                                intensity_power = 1.0, noise_cutoff = 0.01,
+                                ignore_peaks_above_precursor = TRUE,
+                                remove_precursor = ignore_peaks_above_precursor,
+                                offset_to_precursor = -1.6) {
     new("NeutralLossesCosine",
         tolerance = as.numeric(tolerance),
         mzPower = as.numeric(mz_power),
         intensityPower = as.numeric(intensity_power),
-        ignorePeaksAbovePrecursor = as.logical(ignore_peaks_above_precursor)
-    )
+        noiseCutoff = as.numeric(noise_cutoff),
+        removePrecursor = remove_precursor,
+        offsetToPrecursor = offset_to_precursor,
+        ignorePeaksAbovePrecursor = remove_precursor)
 }
 
 ## #' @rdname compareSpectriPy
@@ -318,11 +365,16 @@ setGeneric("py_fun", function(object, ...) {
 })
 setMethod("py_fun", "CosineGreedy", function(object) {
     matchms_similarity$CosineGreedy(object@tolerance, object@mzPower,
-                                    object@intensityPower)
+                                    object@intensityPower, object@noiseCutoff,
+                                    object@removePrecursor,
+                                    object@offsetToPrecursor)
 })
 setMethod("py_fun", "CosineHungarian", function(object) {
     matchms_similarity$CosineHungarian(object@tolerance, object@mzPower,
-                                       object@intensityPower)
+                                       object@intensityPower,
+                                       object@noiseCutoff,
+                                       object@removePrecursor,
+                                       object@offsetToPrecursor)
 })
 setMethod("py_fun", "ModifiedCosine", function(object) {
     message("'ModifiedCosine' is deprecated; using 'ModifiedCosineHungarian'")
@@ -331,16 +383,24 @@ setMethod("py_fun", "ModifiedCosine", function(object) {
 })
 setMethod("py_fun", "ModifiedCosineHungarian", function(object) {
     matchms_similarity$ModifiedCosineHungarian(object@tolerance, object@mzPower,
-                                               object@intensityPower)
+                                               object@intensityPower,
+                                               object@noiseCutoff,
+                                               object@removePrecursor,
+                                               object@offsetToPrecursor)
 })
 setMethod("py_fun", "ModifiedCosineGreedy", function(object) {
     matchms_similarity$ModifiedCosineGreedy(object@tolerance, object@mzPower,
-                                            object@intensityPower)
+                                            object@intensityPower,
+                                            object@noiseCutoff,
+                                            object@removePrecursor,
+                                            object@offsetToPrecursor)
 })
 setMethod("py_fun", "NeutralLossesCosine", function(object) {
     matchms_similarity$NeutralLossesCosine(object@tolerance, object@mzPower,
                                            object@intensityPower,
-                                           object@ignorePeaksAbovePrecursor)
+                                           object@noiseCutoff,
+                                           object@removePrecursor,
+                                           object@offsetToPrecursor)
 })
 
 .fun_name <- function(x) {
@@ -380,9 +440,7 @@ setMethod("py_fun", "NeutralLossesCosine", function(object) {
 
     ## Compute the similarity scores with matchms.
     scores <- matchms$calculate_scores(
-        py_x, py_y, py_fun(param),
-        is_symmetric = is_symmetric
-        )
+        py_x, py_y, py_fun(param))
     ## Collect results
-    py_to_r(scores$to_array()[paste0(.fun_name(param), "_score")])
+    py_to_r(scores$to_array("score"))
 }

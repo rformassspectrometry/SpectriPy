@@ -657,6 +657,10 @@ s_mgf <- setBackend(s_mgf, MsBackendPy(), pythonVariableName = "mgf_data")
 s_mgf
 ```
 
+Note: the warnings indicate that for some spectra no precursor m/z value was
+defined. These had a precursor m/z of `NA_real_` in R which is mapped to a
+`None` (`NULL`) value in Python.
+
 The data is now stored in a Python variable with the name `"mgf_data"`. We next
 enable the *copy-on-replace* option of *SpectriPy* and make a subset of the
 data, still keeping the original `Spectra` object `s_mgf`.
@@ -883,9 +887,11 @@ similarity scores between spectra from the mzML and the MGF files.
 In R we can use the `compareSpectra()` function that by default calculates the
 normalized dot product similarity between the compared spectra. The MS data from
 the mzML file was processed in Python. To use this data we first create a
-`Spectra` object with a `MsBackendPy` backend. For the MS data from the MGF file
-we re-use the `mgf` variable, which is also a `Spectra` with a `MsBackendPy`
-backend referencing the MS data imported and processed in Python.
+`Spectra` object with a `MsBackendPy` backend. For the *reference library* we
+use the MS2 spectra from the example MGF file (variable `mgf`).  We then
+calculate the pairwise spectra similarity using the `compareSpectra()` function
+and the default normalized dot product similarity functions.
+
 
 ```{r}
 #| label: compareSpectra with mzML and MGF
@@ -901,7 +907,14 @@ dim(sim)
 
 We can calculate the *Cosine Hungarian* similarity score in Python using the
 functionality from the *matchms* library. Here we use the *original* attributes
-available in Python, i.e. `mzml_py` and `mgf_py`.
+available in Python, i.e., `mzml_py` and `mgf_py`. For the cosine similarity we
+disable the default cleaning and filtering which was introduced in *matchms*
+version 1.0 by setting parameters `noise_cutoff = 0` and `remove_precursor =
+False`. The calculations would fail because for some of the reference spectra in
+`mgf_py` no precursor m/z is available (hence the filter to remove precursor
+peaks and peaks with an m/z larger then the precursor m/z could not be
+applied). We would need to remove spectra without reported precursor m/z
+beforehand.
 
 ```{python}
 #| label: Cosine Hungarian similarity in Python
@@ -911,18 +924,21 @@ import matchms.similarity as mms_similarity
 
 #' Calculate similarity scores
 scores = matchms.calculate_scores(
-    mzml_py, mgf_py, mms_similarity.CosineHungarian(tolerance = 0.1))
+    mzml_py, mgf_py, mms_similarity.CosineHungarian(tolerance = 0.1,
+                                                    noise_cutoff = 0,
+                                                    remove_precursor = False))
 
 #' Extract similarity scores
-sim = scores.to_array()["CosineHungarian_score"]
+sim = scores.to_array("score")
 ```
 
-Alternatively, we can also directly use any `Spectra` object from R as the
-data is converted automatically when accessed from Python. We can for
-example use `r.mzml` instead of `mzml_py` in the call above, which converts
-the `Spectra` object `mzml` in R to Python before calculating the similarities.
+Alternatively to the variables available in Python, we could also directly use
+any `Spectra` object from R as the data is converted automatically when accessed
+from Python. We can for example use `r.mzml` instead of `mzml_py` in the call
+above, which converts the `Spectra` object `mzml` in R to Python before
+calculating the similarities.
 
-We can also directly compare the scores calculated using the two different
+We next compare the similarity scores calculated using the two different
 algorithms.
 
 ```{r}
@@ -935,6 +951,8 @@ plot(sim, py$sim, pch = 21, col = "#000000ce", bg = "#00000060",
 grid()
 ```
 
+Similarities calculated with the cosine Hungarian method are generally larger
+than those calculated with the normalized dot product for the present data set.
 
 ## Summary
 

@@ -30,6 +30,9 @@ test_that("param constructors work", {
     expect_error(CosineGreedy(tolerance = -1.2), "length 1")
     expect_error(CosineGreedy(mz_power = c(1, 2)), "length 1")
     expect_error(CosineGreedy(intensity_power = c(1, 2)), "length 1")
+    expect_error(CosineGreedy(noise_cutoff = c(1.2, 1.5)), "length 1")
+    expect_error(CosineGreedy(remove_precursor = c(TRUE, TRUE)), "length 1")
+    expect_error(CosineGreedy(offset_to_precursor = c(1.2, 1.5)), "length 1")
     expect_error(NeutralLossesCosine(
         ignore_peaks_above_precursor = c(TRUE, FALSE)), "length 1")
 })
@@ -68,6 +71,7 @@ test_that("NeutralLossesCosine constructor works", {
     res <- NeutralLossesCosine(ignore_peaks_above_precursor = FALSE)
     expect_s4_class(res, "NeutralLossesCosine")
     expect_false(res@ignorePeaksAbovePrecursor)
+    expect_false(res@removePrecursor)
 })
 
 test_that(".fun_name works", {
@@ -89,38 +93,39 @@ test_that("py_fun works", {
     res <- py_fun(CosineGreedy(tolerance = 0.5, mz_power = 0.3,
                                intensity_power = 0.2))
     expect_equal(class(res)[1L],
-                 "matchms.similarity.CosineGreedy.CosineGreedy")
+                 "matchms.similarity.cosine_greedy.CosineGreedy")
     res <- py_fun(CosineHungarian(tolerance = 0.4, mz_power = 0.3,
                                   intensity_power = 0.2))
     expect_equal(
-        class(res)[1L], "matchms.similarity.CosineHungarian.CosineHungarian")
-    res <- py_fun(ModifiedCosine(tolerance = 0.1, mz_power = 0.3,
-                                 intensity_power = 0.2))
+        class(res)[1L], "matchms.similarity.cosine_hungarian.CosineHungarian")
+    res <- py_fun(ModifiedCosineHungarian(tolerance = 0.1, mz_power = 0.3,
+                                          intensity_power = 0.2))
     expect_equal(
         class(res)[1L],
-        "matchms.similarity.ModifiedCosineHungarian.ModifiedCosineHungarian")
+        "matchms.similarity.modified_cosine_hungarian.ModifiedCosineHungarian")
     res <- py_fun(ModifiedCosineGreedy(tolerance = 0.1,
                                        mz_power = 0.3,
                                        intensity_power = 0.2))
     expect_equal(
         class(res)[1L],
-        "matchms.similarity.ModifiedCosineGreedy.ModifiedCosineGreedy")
+        "matchms.similarity.modified_cosine_greedy.ModifiedCosineGreedy")
     res <- py_fun(ModifiedCosineHungarian(tolerance = 0.1, mz_power = 0.3,
                                           intensity_power = 0.2))
     expect_equal(
         class(res)[1L],
-        "matchms.similarity.ModifiedCosineHungarian.ModifiedCosineHungarian")
+        "matchms.similarity.modified_cosine_hungarian.ModifiedCosineHungarian")
     res <- py_fun(NeutralLossesCosine(tolerance = 0.1, mz_power = 0.3,
                                       intensity_power = 0.2,
                                       ignore_peaks_above_precursor = FALSE))
     expect_equal(
         class(res)[1L],
-        "matchms.similarity.NeutralLossesCosine.NeutralLossesCosine")
+        "matchms.similarity.neutral_losses_cosine.NeutralLossesCosine")
 })
 
 test_that(".compare_spectra_python works", {
     all <- c(caf, mhd)
-    res <- .compare_spectra_python(all, caf, CosineGreedy())
+    res <- .compare_spectra_python(
+        all, caf, CosineGreedy(remove_precursor = FALSE, noise_cutoff = 0))
     expect_true(nrow(res) == 4)
     expect_true(ncol(res) == 2)
     expect_equal(res[1, 1], 1)
@@ -185,26 +190,34 @@ test_that("compareSpectriPy works", {
     expect_true(any(res > 0))
 
     ## ModifiedCosineGreedy
-    res <- compareSpectriPy(caf, mhd, param = ModifiedCosineGreedy())
+    res <- compareSpectriPy(
+        caf, mhd, param = ModifiedCosineGreedy(remove_precursor = FALSE,
+                                               noise_cutoff = 0))
     expect_true(nrow(res) == 2)
     expect_true(ncol(res) == 2)
     expect_true(all(res > 0))
-    res <- compareSpectriPy(caf, mhd, param = ModifiedCosineGreedy(
-                                          tolerance = 10))
+    res <- compareSpectriPy(
+        caf, mhd, param = ModifiedCosineGreedy(tolerance = 10,
+                                               remove_precursor = FALSE,
+                                               noise_cutoff = 0))
     expect_true(all(res > 0.3))
 
     all_mod <- all
     all_mod$precursorMz[3] <- NA_real_
     expect_error(compareSpectriPy(all_mod, all, param = ModifiedCosineGreedy()),
-                 "Expect precursor to be positive")
+                 "Precursor_mz missing")
 
     ## ModifiedCosineHungarian
-    res <- compareSpectriPy(caf, mhd, param = ModifiedCosineHungarian())
+    res <- compareSpectriPy(
+        caf, mhd, param = ModifiedCosineHungarian(noise_cutoff = 0,
+                                                  remove_precursor = FALSE))
     expect_true(nrow(res) == 2)
     expect_true(ncol(res) == 2)
     expect_true(all(res > 0))
-    res <- compareSpectriPy(caf, mhd, param = ModifiedCosineHungarian(
-                                          tolerance = 10))
+    res <- compareSpectriPy(
+        caf, mhd, param = ModifiedCosineHungarian(tolerance = 10,
+                                                  noise_cutoff = 0,
+                                                  remove_precursor = FALSE))
     expect_true(all(res > 0.3))
 
     ## NeutralLossesCosine
@@ -212,6 +225,7 @@ test_that("compareSpectriPy works", {
     expect_true(nrow(res) == 2)
     expect_true(ncol(res) == 2)
     expect_true(all(res == 0))
-    res <- compareSpectriPy(caf, mhd, param = NeutralLossesCosine(tolerance = 10))
+    res <- compareSpectriPy(caf, mhd, param = NeutralLossesCosine(
+                                          tolerance = 10))
     expect_true(all(res > 0))
 })
