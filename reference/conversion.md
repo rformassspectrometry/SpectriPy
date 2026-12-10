@@ -111,6 +111,15 @@ structures, either `matchms.Spectrum` or
 with the MS data of all `matchms.Spectrum` objects in the submitted
 `list`.
 
+## Note
+
+Missing values in R (i.e., `NA` values) are represented in Python by
+`None`. Hence, a `Spectra` object with missing values for the precursor
+m/z will result in warnings when converting to *matchms* `Spectrum`
+objects. For the conversion from Python to R, `None` values for
+`Spectrum` metadata fields are converted to `NA` values for the
+respective spectra variable in R.
+
 ## Translation of MS data objects
 
 MS data structures can be translated between R and Python using the

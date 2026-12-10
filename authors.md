@@ -44,14 +44,14 @@ patterns.” *Journal of Open Source Software*, **10**(109), 8070.
 [doi:10.21105/joss.08070](https://doi.org/10.21105/joss.08070).
 <https://joss.theoj.org/papers/10.21105/joss.08070>.
 
-    @Article{,
-      title = {A universal language for finding mass spectrometry data patterns},
-      author = {Marilyn {De Graeve} and Wout Bittremieux and Thomas Naake and Carolin Huber and Matthias Anagho-Mattanovich and Nils Hoffmann and Pierre Marchal and Victor Chrone and Philippine Louail and Helge Hecht and Michael Witting and Johannes Rainer},
-      journal = {Journal of Open Source Software},
-      year = {2025},
-      volume = {10},
-      number = {109},
-      pages = {8070},
-      url = {https://joss.theoj.org/papers/10.21105/joss.08070},
-      doi = {10.21105/joss.08070},
-    }
+@Article{,\
+  title = {A universal language for finding mass spectrometry data patterns},\
+  author = {Marilyn {De Graeve} and Wout Bittremieux and Thomas Naake and Carolin Huber and Matthias Anagho-Mattanovich and Nils Hoffmann and Pierre Marchal and Victor Chrone and Philippine Louail and Helge Hecht and Michael Witting and Johannes Rainer},\
+  journal = {Journal of Open Source Software},\
+  year = {2025},\
+  volume = {10},\
+  number = {109},\
+  pages = {8070},\
+  url = {https://joss.theoj.org/papers/10.21105/joss.08070},\
+  doi = {10.21105/joss.08070},\
+}

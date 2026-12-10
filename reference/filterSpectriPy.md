@@ -5,7 +5,7 @@ object using the `select_by_intensity()`, `select_by_mz()`,
 `remove_peaks_around_precursor_mz()`, and `normalize_intensities()`
 functions of the Python
 [matchms.filtering](https://matchms.readthedocs.io/en/latest/api/matchms.filtering.html)
-module.
+module along with the *matchms.filtering.spectra_processor* module.
 
 Selection and configuration of the algorithm can be performed with one
 of the parameter objects (equivalent to *matchms*' function names):
@@ -122,7 +122,7 @@ independently of the backend used by the backend used by the input
 
 - [`Spectra::filterIntensity()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html),
   [`Spectra::filterMzRange()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html),
-  [`Spectra::scalePeaks()`](https://rdrr.io/pkg/ProtGenerics/man/processingQueue.html)
+  [`Spectra::scalePeaks()`](https://rdrr.io/pkg/Spectra/man/addProcessing.html)
   in the `Spectra` package for pure R implementations of
   filtering/processing calculations.
 

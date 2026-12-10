@@ -22,7 +22,9 @@ of the *parameter* objects/functions:
   algorithm). In practice this will rarely affect similarity scores
   notably, in particular for smaller tolerances. The algorithm can be
   configured with parameters `tolerance`, `mz_power` and
-  `intensity_power` (see parameter description for more details). See
+  `intensity_power`, `noise_cutoff`, `remove_precursor` and
+  `offset_to_precursor` (see parameter description for more details).
+  The last 3 parameters were introduced with *matchms* version 1.0. See
   also [matchms
   CosineGreedy](https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineGreedy.html)
   for more information.
@@ -31,8 +33,9 @@ of the *parameter* objects/functions:
   `CosineGreedy`, but using the Hungarian algorithm to find the best
   matching peaks between the compared spectra. The algorithm can be
   configured with parameters `tolerance`, `mz_power` and
-  `intensity_power` (see parameter description for more details). See
-  also [matchms
+  `intensity_power`, `noise_cutoff`, `remove_precursor` and
+  `offset_to_precursor` (see parameter description for more details).
+  See also [matchms
   CosingHungarian](https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineHungarian.html)
   for more information.
 
@@ -77,21 +80,52 @@ of the *parameter* objects/functions:
 ## Usage
 
 ``` r
-CosineGreedy(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+CosineGreedy(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-CosineHungarian(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+CosineHungarian(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-ModifiedCosine(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosine(tolerance = 0.1, mz_power = 0, intensity_power = 1, ...)
 
-ModifiedCosineHungarian(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosineHungarian(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-ModifiedCosineGreedy(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosineGreedy(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
 NeutralLossesCosine(
   tolerance = 0.1,
   mz_power = 0,
   intensity_power = 1,
-  ignore_peaks_above_precursor = TRUE
+  noise_cutoff = 0.01,
+  ignore_peaks_above_precursor = TRUE,
+  remove_precursor = ignore_peaks_above_precursor,
+  offset_to_precursor = -1.6
 )
 
 # S4 method for class 'Spectra,Spectra,CosineGreedy'
@@ -119,10 +153,34 @@ compareSpectriPy(x, y, param, ...)
   `numeric(1)`: the power to raise intensity to in the cosine function.
   The default is 1.
 
+- noise_cutoff:
+
+  `numeric(1)` with the minimum relative intensity for a peak to be
+  considered. Default is `noise_cutoff = 0.01`.
+
+- remove_precursor:
+
+  `logical(1)` whether to remove peaks with m/z values larger than the
+  precursor m/z (plus `offset_to_precursor`). Default is
+  `remove_precursor = TRUE`.
+
+- offset_to_precursor:
+
+  `numeric(1)` defining the offset to add to the precursor m/z when
+  removing peaks (see parameter `remove_precursor`). Defaults to
+  `offset_to_precursor = -1.6`.
+
+- ...:
+
+  ignored.
+
 - ignore_peaks_above_precursor:
 
-  For `NeutralLossesCosine()`: `logical(1)`: if `TRUE` (the default),
-  peaks with m/z values larger than the precursor m/z are ignored.
+  For `NeutralLossesCosine()`: **deprecated** `logical(1)`: if `TRUE`
+  (the default), peaks with m/z values larger than the precursor m/z are
+  ignored. This parameter is replaced with `remove_precursor`. The value
+  of parameter `ignore_peaks_above_precursor` is passed to the
+  `remove_precursor` parameter.
 
 - x:
 
@@ -139,10 +197,6 @@ compareSpectriPy(x, y, param, ...)
 
   One of the parameter classes listed above (such as `CosineGreedy`)
   defining the similarity scoring function in Python and its parameters.
-
-- ...:
-
-  ignored.
 
 ## Value
 
@@ -197,8 +251,8 @@ sps <- Spectra(DF)
 res <- compareSpectriPy(sps, param = CosineGreedy())
 res
 #>           [,1]      [,2] [,3]
-#> [1,] 1.0000000 0.1948181    0
-#> [2,] 0.1948181 1.0000000    0
+#> [1,] 1.0000000 0.1566811    0
+#> [2,] 0.1566811 1.0000000    0
 #> [3,] 0.0000000 0.0000000    1
 
 ## Next we calculate similarities for all spectra against the first one
@@ -208,18 +262,18 @@ res <- compareSpectriPy(sps, sps[1], param = CosineGreedy())
 ## ModifiedCosineHungarian algorithm
 res <- compareSpectriPy(sps, param = ModifiedCosineHungarian())
 res
-#>           [,1]      [,2]      [,3]
-#> [1,] 1.0000000 0.1948181 0.1384183
-#> [2,] 0.1948181 1.0000000 0.8520549
-#> [3,] 0.1384183 0.8520549 1.0000000
+#>           [,1]      [,2] [,3]
+#> [1,] 1.0000000 0.1566811    0
+#> [2,] 0.1566811 1.0000000    0
+#> [3,] 0.0000000 0.0000000    1
 
 ## Note that the ModifiedCosineHungarian method requires the precursor m/z
 ## to be known for all input spectra. Thus, it is advisable to remove spectra
 ## without precursor m/z before using this algorithm.
 sps <- sps[!is.na(precursorMz(sps))]
 compareSpectriPy(sps, param = ModifiedCosineHungarian())
-#>           [,1]      [,2]      [,3]
-#> [1,] 1.0000000 0.1948181 0.1384183
-#> [2,] 0.1948181 1.0000000 0.8520549
-#> [3,] 0.1384183 0.8520549 1.0000000
+#>           [,1]      [,2] [,3]
+#> [1,] 1.0000000 0.1566811    0
+#> [2,] 0.1566811 1.0000000    0
+#> [3,] 0.0000000 0.0000000    1
 ```

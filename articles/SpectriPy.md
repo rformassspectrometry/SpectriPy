@@ -1,6 +1,6 @@
 # Enabling integration of Python libraries and R packages for combined mass spectrometry data analysis
 
-**Compiled**: Tue May 12 06:50:00 2026
+**Compiled**: Thu Dec 10 07:34:05 2026
 
 **Note**: since version 0.99.6 *SpectriPy* uses the newer, recommended
 approach to install and configure required Python libraries (i.e.,
@@ -50,7 +50,7 @@ The *SpectriPy* package builds on *reticulate* providing in addition the
 functionality to translate data structures for MS data between the two
 languages. Specifically, the package translates between R’s `Spectra`
 objects (from the
-*[Spectra](https://bioconductor.org/packages/3.24/Spectra)* package) and
+*[Spectra](https://bioconductor.org/packages/3.25/Spectra)* package) and
 Python’s `matchms.Spectrum` and `spectrum_utils.spectrum.MsmsSpectrum`
 objects from the [*matchms*](https://github.com/matchms/matchms) and
 [*spectrum_utils*](https://github.com/bittremieux-lab/spectrum_utils)
@@ -74,11 +74,9 @@ for some hints how to solve package installation or loading problems.
 
 To install the package use the code below:
 
-``` r
-
-install.packages("BiocManager")
-BiocManager::install("SpectriPy")
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"SpectriPy"``)`
 
 ## Translating data structures between R and Python
 
@@ -107,13 +105,11 @@ To better discriminate between R and Python code chunks, we add the
 comment `#' R session:` or `#' Python session:` to label the R and
 Python code chunks, respectively.
 
-``` r
-
-#' R session:
-
-library(Spectra)
-library(SpectriPy)
-```
+\
+`#' R session:`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`Spectra`](https://github.com/RforMassSpectrometry/Spectra)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SpectriPy`](https://github.com/RforMassSpectrometry/SpectriPy)`)`
 
 ### Converting MS data from R to Python
 
@@ -125,38 +121,35 @@ package *MsDataHub* is installed. If the line below results in an error
 you need to first install *MsDataHub* using
 `BiocManager::install("MsDataHub")`.
 
-``` r
-
-stopifnot(require("MsDataHub"))
-```
+\
+[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`require`](https://rdrr.io/r/base/library.html)`(`[`"MsDataHub"`](https://rformassspectrometry.github.io/MsDataHub)`)``)`
 
     Loading required package: MsDataHub
+
+    Warning: replacing previous import 'BiocGenerics::version' by
+    'BiocManager::version' when loading 'AnnotationHub'
 
 Next, we define the file path to the test file and load the data as a
 `Spectra` object in R.
 
-``` r
-
-#' R session:
-
-#' Loading the data from a mzML file as a `Spectra` object
-library(MsDataHub)
-fl <- MsDataHub::PestMix1_DDA.mzML()
-mzml_r <- Spectra(fl)
-```
+\
+`#' R session:`\
+\
+`` #' Loading the data from a mzML file as a `Spectra` object ``\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`MsDataHub`](https://rformassspectrometry.github.io/MsDataHub)`)`\
+`fl`` ``<-`` ``MsDataHub``::`[`PestMix1_DDA.mzML`](https://rformassspectrometry.github.io/MsDataHub/reference/TripleTOF.html)`(``)`\
+`mzml_r`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``fl``)`
 
 We next restrict the data to MS level 2 and remove spectra with less
 than 3 (fragment) peaks.
 
-``` r
-
-#' R session:
-
-#' Restrict to MS level 2 spectra
-mzml_r <- filterMsLevel(mzml_r, 2)
-mzml_r <- mzml_r[lengths(mzml_r) >= 3]
-mzml_r
-```
+\
+`#' R session:`\
+\
+`#' Restrict to MS level 2 spectra`\
+`mzml_r`` ``<-`` `[`filterMsLevel`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mzml_r``, ``2``)`\
+`mzml_r`` ``<-`` ``mzml_r``[`[`lengths`](https://rdrr.io/r/base/lengths.html)`(``mzml_r``)`` ``>=`` ``3``]`\
+`mzml_r`
 
     MSn data (Spectra) with 2243 spectra in a MsBackendMzR backend:
            msLevel     rtime scanIndex
@@ -175,42 +168,36 @@ mzml_r
      ... 34 more variables/columns.
 
     file(s):
-    431539cd57e_7861
+    2c766a7badf7_7861
     Processing:
-     Filter: select MS level(s) 2 [Tue May 12 06:50:17 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026] 
 
 This `Spectra` object can now be converted to equivalent data structures
 in Python using the
 [`rspec_to_pyspec()`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)
 function:
 
-``` r
-
-#' R session:
-
-#' Convert the R Spectra to a list of Python matchms.Spectrum objects
-tmp <- rspec_to_pyspec(mzml_r)
-```
+\
+`#' R session:`\
+\
+`#' Convert the R Spectra to a list of Python matchms.Spectrum objects`\
+`tmp`` ``<-`` `[`rspec_to_pyspec`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(``mzml_r``)`
 
 The `tmp` variable is now a Python list of `matchms.Spectrum` objects:
 
-``` r
-
-#' R session:
-
-#' Class of the converted variable
-class(tmp)
-```
+\
+`#' R session:`\
+\
+`#' Class of the converted variable`\
+[`class`](https://rdrr.io/r/base/class.html)`(``tmp``)`
 
     [1] "python.builtin.list"   "python.builtin.object"
 
-``` r
+\
+`#' First element`\
+[`class`](https://rdrr.io/r/base/class.html)`(``tmp``[``1``]``)`
 
-#' First element
-class(tmp[1])
-```
-
-    [1] "matchms.Spectrum.Spectrum" "python.builtin.object"    
+    [1] "matchms.spectrum.Spectrum" "python.builtin.object"    
 
 Note that this Python data structure is now stored within the R session.
 Therefore, we have two full copies of the data in memory, i.e., an R
@@ -239,14 +226,12 @@ assigned to the Python environment with the
 function. We repeat our data conversion operation but assign the result
 to a Python attribute `"mzml_py"`:
 
-``` r
-
-#' R session:
-
-#' Assign the data to a variable in the Python environment
-py_set_attr(py, "mzml_py", rspec_to_pyspec(mzml_r))
-names(py)
-```
+\
+`#' R session:`\
+\
+`#' Assign the data to a variable in the Python environment`\
+[`py_set_attr`](https://rstudio.github.io/reticulate/reference/py_set_attr.html)`(``py``, ``"mzml_py"``, `[`rspec_to_pyspec`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(``mzml_r``)``)`\
+[`names`](https://rdrr.io/r/base/names.html)`(``py``)`
 
     [1] "mzml_py" "r"      
 
@@ -273,7 +258,7 @@ len(mzml_py)
 type(mzml_py[0])
 ```
 
-    <class 'matchms.Spectrum.Spectrum'>
+    <class 'matchms.spectrum.Spectrum'>
 
 ``` python
 #' Intensities of the first spectrum:
@@ -315,13 +300,11 @@ by
 is a Python object, we need to use index `0` to access the first
 element.
 
-``` r
-
-#' R session:
-
-#' Access the intensities of the first spectrum
-py_get_attr(py, "mzml_py")[0]$peaks$intensities
-```
+\
+`#' R session:`\
+\
+`#' Access the intensities of the first spectrum`\
+[`py_get_attr`](https://rstudio.github.io/reticulate/reference/py_get_attr.html)`(``py``, ``"mzml_py"``)``[``0``]``$``peaks``$``intensities`
 
     [1] 0.4963968 1.0000000 0.5932877
 
@@ -359,7 +342,7 @@ equivalent Python `str` data type:
 r.fl
 ```
 
-    '/github/home/.cache/R/ExperimentHub/431539cd57e_7861'
+    '/github/home/.cache/R/ExperimentHub/2c766a7badf7_7861'
 
 ``` python
 type(r.fl)
@@ -406,12 +389,10 @@ file in MGF format using the Python *matchms* library. This MGF file is
 provided within the *SpectriPy* package so we first define its file name
 and path in R.
 
-``` r
-
-#' R session:
-
-f_mgf <- system.file("extdata", "mgf", "test.mgf", package = "SpectriPy")
-```
+\
+`#' R session:`\
+\
+`f_mgf`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"mgf"``, ``"test.mgf"``, package ``=`` ``"SpectriPy"``)`
 
 We next load the required Python library and import the data in Python.
 We can access the variable (defined in the R session) with the file name
@@ -434,13 +415,11 @@ The MS data from the MGF is now loaded in Python as a list of
 from the R session through `py$<variable name in Python>`. Below we
 access the first spectrum in that list:
 
-``` r
-
-#' R session:
-
-#' Access the first spectrum
-py$mgf_py[[1]]
-```
+\
+`#' R session:`\
+\
+`#' Access the first spectrum`\
+`py``$``mgf_py``[[``1``]``]`
 
     Spectrum(precursor m/z=259.06, 3 fragments between 213.1 and 259.1)
 
@@ -457,13 +436,11 @@ R*](https://rstudio.github.io/reticulate/articles/calling_python.html)
 vignette from the *reticulate* package for examples on accessing data
 from Python):
 
-``` r
-
-#' R session:
-
-#' Extract the peaks matrix from the first spectrum
-py_to_r(py$mgf_py[[1]]$peaks$to_numpy)
-```
+\
+`#' R session:`\
+\
+`#' Extract the peaks matrix from the first spectrum`\
+[`py_to_r`](https://rstudio.github.io/reticulate/reference/r-py-conversion.html)`(``py``$``mgf_py``[[``1``]``]``$``peaks``$``to_numpy``)`
 
              [,1]       [,2]
     [1,] 213.0546   754969.6
@@ -490,14 +467,12 @@ the attribute is accessed in its native Python data type and
 hence iterates over the data in Python, which has a minimal performance
 advantage.
 
-``` r
-
-#' R session:
-
-#' Convert and copy the data to R
-mgf_r <- pyspec_to_rspec(py_get_attr(py, "mgf_py"))
-mgf_r
-```
+\
+`#' R session:`\
+\
+`#' Convert and copy the data to R`\
+`mgf_r`` ``<-`` `[`pyspec_to_rspec`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(`[`py_get_attr`](https://rstudio.github.io/reticulate/reference/py_get_attr.html)`(``py``, ``"mgf_py"``)``)`\
+`mgf_r`
 
     MSn data (Spectra) with 100 spectra in a MsBackendMemory backend:
           msLevel     rtime scanIndex
@@ -515,11 +490,9 @@ mgf_r
     100        NA        NA        NA
      ... 16 more variables/columns.
 
-``` r
-
-#' Extract intensities
-mgf_r$intensity
-```
+\
+`#' Extract intensities`\
+`mgf_r``$``intensity`
 
     NumericList of length 100
     [[1]] 754969.625 1058878.75 20211204
@@ -562,15 +535,13 @@ As an example we create below a `Spectra` object for the MS data (in
 Python) previously imported from the MGF file (i.e. `"mgf_py"`) and
 using the `MsBackendPy` as the data `source` (i.e., backend).
 
-``` r
-
-#' R session:
-
-#' Create a Spectra object with a MsBackendPy backend for the
-#' attribute "mgf_py"
-mgf <- Spectra("mgf_py", source = MsBackendPy())
-mgf
-```
+\
+`#' R session:`\
+\
+`#' Create a Spectra object with a MsBackendPy backend for the`\
+`#' attribute "mgf_py"`\
+`mgf`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``"mgf_py"``, source ``=`` `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``)`\
+`mgf`
 
     MSn data (Spectra) with 100 spectra in a MsBackendPy backend:
     Data stored in the "mgf_py" variable in Python
@@ -587,24 +558,20 @@ object. Thus, calling e.g.,
 causes the backend to iterate over the MS data in Python, extract the
 respective information, translate it and return it to the user.
 
-``` r
-
-#' R session:
-
-#' Extract MS level
-msLevel(mgf)
-```
+\
+`#' R session:`\
+\
+`#' Extract MS level`\
+[`msLevel`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``)`
 
       [1]  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2
      [26]  2  2  2  2  2  2  2  2  2  2  2 NA NA NA NA NA NA NA NA NA NA NA NA NA  2
      [51]  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2  2 NA  2
      [76]  2  2  2  2 NA  2  2  2  2  2  2  2  2  2  2  2  2  2 NA  2  2  2  2  2 NA
 
-``` r
-
-#' Extract intensity values
-intensity(mgf)
-```
+\
+`#' Extract intensity values`\
+[`intensity`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``)`
 
     NumericList of length 100
     [[1]] 754969.625 1058878.75 20211204
@@ -643,13 +610,11 @@ for i in range(len(mgf_py)):
 
 The intensities retrieved from the `Spectra` object are now also scaled.
 
-``` r
-
-#' R session:
-
-#' Get intensities after scaling the intensities in Python:
-intensity(mgf)
-```
+\
+`#' R session:`\
+\
+`#' Get intensities after scaling the intensities in Python:`\
+[`intensity`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``)`
 
     NumericList of length 100
     [[1]] 0.0373540153768177 0.0523906814260051 1
@@ -672,12 +637,10 @@ objects to support changing between data representations, respectively
 backends, at any time. The first data set in this vignette was imported
 from mzML files:
 
-``` r
-
-#' R session:
-
-mzml_r
-```
+\
+`#' R session:`\
+\
+`mzml_r`
 
     MSn data (Spectra) with 2243 spectra in a MsBackendMzR backend:
            msLevel     rtime scanIndex
@@ -696,9 +659,9 @@ mzml_r
      ... 34 more variables/columns.
 
     file(s):
-    431539cd57e_7861
+    2c766a7badf7_7861
     Processing:
-     Filter: select MS level(s) 2 [Tue May 12 06:50:17 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026] 
 
 This `Spectra` object uses the `MsBackedMzR` backend as data
 representation. We can change the backend of `Spectra` objects using the
@@ -707,20 +670,18 @@ function. Thus, below we change the backend to `MsBackendPy`, specifying
 also the name of the variable in Python that should be used to store the
 data.
 
-``` r
-
-#' R session:
-
-mzml_r <- setBackend(mzml_r, backend = MsBackendPy(),
-                     pythonVariableName = "mzml_p")
-mzml_r
-```
+\
+`#' R session:`\
+\
+`mzml_r`` ``<-`` `[`setBackend`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)`(``mzml_r``, backend ``=`` `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``,`\
+`                     pythonVariableName ``=`` ``"mzml_p"``)`\
+`mzml_r`
 
     MSn data (Spectra) with 2243 spectra in a MsBackendPy backend:
     Data stored in the "mzml_p" variable in Python
     Processing:
-     Filter: select MS level(s) 2 [Tue May 12 06:50:17 2026]
-     Switch backend from MsBackendMzR to MsBackendPy [Tue May 12 06:50:27 2026] 
+     Filter: select MS level(s) 2 [Thu Dec 10 07:34:16 2026]
+     Switch backend from MsBackendMzR to MsBackendPy [Thu Dec 10 07:34:31 2026] 
 
 This converted all the MS data of the `mzml_r` `Spectra` object to
 Python objects and assigned these to the Python variable with the name
@@ -728,24 +689,20 @@ Python objects and assigned these to the Python variable with the name
 backend which keeps only the reference to the Python variable but no
 data. The size of the `Spectra` object is thus very small.
 
-``` r
-
-#' R session:
-
-print(object.size(mzml_r), units = "MB")
-```
+\
+`#' R session:`\
+\
+[`print`](https://rdrr.io/r/base/print.html)`(`[`object.size`](https://rdrr.io/r/utils/object.size.html)`(``mzml_r``)``, units ``=`` ``"MB"``)`
 
     0 Mb
 
 And accessing the data will retrieve and convert the data from the
 referenced Python objects:
 
-``` r
-
-#' R session:
-
-mz(mzml_r)
-```
+\
+`#' R session:`\
+\
+[`mz`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mzml_r``)`
 
     NumericList of length 2243
     [[1]] 55.9353446960449 78.95068359375 138.015899658203
@@ -784,12 +741,10 @@ Python MS data structure as spectrum related metadata. By default, only
 a limited set of spectra variables, the ones with the direct counterpart
 in Python, are translated. These are for the *matchms* library:
 
-``` r
-
-#' R session:
-
-spectraVariableMapping("matchms")
-```
+\
+`#' R session:`\
+\
+[`spectraVariableMapping`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html)`(``"matchms"``)`
 
                      precursorMz           precursorIntensity
                   "precursor_mz"        "precursor_intensity"
@@ -804,12 +759,10 @@ with the names being the spectra variable names in R and the values the
 names of the respective metadata fields in Python. The *spectrum_utils*
 library supports only few, fixed, variables:
 
-``` r
-
-#' R session:
-
-spectraVariableMapping("spectrum_utils")
-```
+\
+`#' R session:`\
+\
+[`spectraVariableMapping`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html)`(``"spectrum_utils"``)`
 
            precursorMz    precursorCharge              rtime          scanIndex
         "precursor_mz" "precursor_charge"   "retention_time"       "identifier" 
@@ -818,12 +771,10 @@ The spectra variables that have been transferred to Python with the
 [`setBackend()`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)
 call above are:
 
-``` r
-
-#' R session:
-
-spectraVariableMapping(mzml_r)
-```
+\
+`#' R session:`\
+\
+[`spectraVariableMapping`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html)`(``mzml_r``)`
 
                      precursorMz           precursorIntensity
                   "precursor_mz"        "precursor_intensity"
@@ -840,21 +791,17 @@ since *matchms* supports additional, arbitrary, metadata fields, it is
 also possible to convert and transfer other spectra variables with
 `MsBackendPy`. As an example, we below import data from an MGF.
 
-``` r
-
-#' R session:
-
-library(MsBackendMgf)
-sps <- Spectra(system.file("extdata", "mgf", "test.mgf",
-                           package = "SpectriPy"), source = MsBackendMgf())
-```
+\
+`#' R session:`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`MsBackendMgf`](https://github.com/RforMassSpectrometry/MsBackendMgf)`)`\
+`sps`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"mgf"``, ``"test.mgf"``,`\
+`                           package ``=`` ``"SpectriPy"``)``, source ``=`` `[`MsBackendMgf`](https://rdrr.io/pkg/MsBackendMgf/man/MsBackendMgf.html)`(``)``)`
 
     Start data import from 1 files ... done
 
-``` r
-
-spectraVariables(sps)
-```
+\
+[`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``sps``)`
 
      [1] "msLevel"                 "rtime"
      [3] "acquisitionNum"          "scanIndex"
@@ -882,13 +829,11 @@ metadata in Python. We use the
 function to append the mapping for the spectra variables `"SMILES"` and
 `"INCHI"` to the default one.
 
-``` r
-
-#' R session:
-
-mp <- spectraVariableMapping("matchms", c(SMILES = "smiles", INCHI = "inchi"))
-mp
-```
+\
+`#' R session:`\
+\
+`mp`` ``<-`` `[`spectraVariableMapping`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html)`(``"matchms"``, `[`c`](https://rdrr.io/r/base/c.html)`(``SMILES ``=`` ``"smiles"``, INCHI ``=`` ``"inchi"``)``)`\
+`mp`
 
                      precursorMz           precursorIntensity
                   "precursor_mz"        "precursor_intensity"
@@ -905,15 +850,38 @@ We pass this character vector to the
 [`setBackend()`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)
 call.
 
-``` r
+\
+`#' R session:`\
+\
+`sps`` ``<-`` `[`setBackend`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)`(``sps``, backend ``=`` `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``,`\
+`                  pythonVariableName ``=`` ``"sps_p"``,`\
+`                  spectraVariableMapping ``=`` ``mp``)`
 
-#' R session:
+    2026-12-10 07:34:32,223:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,224:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,243:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,244:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,245:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,246:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,247:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,248:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,249:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,251:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,252:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,253:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,254:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,255:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,256:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,257:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,281:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,289:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,290:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,298:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,302:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,309:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
 
-sps <- setBackend(sps, backend = MsBackendPy(),
-                  pythonVariableName = "sps_p",
-                  spectraVariableMapping = mp)
-spectraVariables(sps)
-```
+\
+[`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``sps``)`
 
      [1] "msLevel"                 "rtime"
      [3] "acquisitionNum"          "scanIndex"
@@ -929,12 +897,10 @@ spectraVariables(sps)
 The spectra variables `"INCHI"` and `"SMILES"` have thus also been
 stored in Python:
 
-``` r
-
-#' R session:
-
-sps$SMILES |> head()
-```
+\
+`#' R session:`\
+\
+`sps``$``SMILES`` ``|>`` `[`head`](https://rdrr.io/r/utils/head.html)`(``)`
 
     [1] "CC1=CC(=CC2=C1C3=CC(=CC(=C3C(=O)O2)O)O)O"
     [2] "CC[C@@H]1[C@@]([C@@H]([C@H](/C(=N/OCOCCOC)/[C@@H](C[C@@]([C@@H]([C@H]([C@@H]([C@H](C(=O)O1)C)O[C@H]2C[C@@]([C@H]([C@@H](O2)C)O)(C)OC)C)O[C@H]3[C@@H]([C@H](C[C@H](O3)C)N(C)C)O)(C)O)C)C)O)(C)O"
@@ -964,68 +930,85 @@ In the example below we first load an example data from an MGF file and
 change the backend to a `MsBackendPy` object hence translating the full
 MS data to Python.
 
-``` r
-
-#' R session:
-
-fl <- system.file("extdata", "mgf", "test.mgf", package = "SpectriPy")
-s_mgf <- Spectra(fl, source = MsBackendMgf())
-```
+\
+`#' R session:`\
+\
+`fl`` ``<-`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"mgf"``, ``"test.mgf"``, package ``=`` ``"SpectriPy"``)`\
+`s_mgf`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``fl``, source ``=`` `[`MsBackendMgf`](https://rdrr.io/pkg/MsBackendMgf/man/MsBackendMgf.html)`(``)``)`
 
     Start data import from 1 files ... done
 
-``` r
+\
+`s_mgf`` ``<-`` `[`setBackend`](https://rdrr.io/pkg/ProtGenerics/man/backendInitialize.html)`(``s_mgf``, `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``, pythonVariableName ``=`` ``"mgf_data"``)`
 
-s_mgf <- setBackend(s_mgf, MsBackendPy(), pythonVariableName = "mgf_data")
-s_mgf
-```
+    2026-12-10 07:34:32,730:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,731:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,750:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,751:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,752:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,753:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,754:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,757:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,758:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,759:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,760:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,761:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,762:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,763:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,764:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,765:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,788:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,794:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,795:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,805:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,808:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+    2026-12-10 07:34:32,814:WARNING:matchms:add_precursor_mz:No precursor_mz found in metadata.
+
+\
+`s_mgf`
 
     MSn data (Spectra) with 100 spectra in a MsBackendPy backend:
     Data stored in the "mgf_data" variable in Python
     Processing:
-     Switch backend from MsBackendMgf to MsBackendPy [Tue May 12 06:50:28 2026] 
+     Switch backend from MsBackendMgf to MsBackendPy [Thu Dec 10 07:34:32 2026] 
+
+Note: the warnings indicate that for some spectra no precursor m/z value
+was defined. These had a precursor m/z of `NA_real_` in R which is
+mapped to a `None` (`NULL`) value in Python.
 
 The data is now stored in a Python variable with the name `"mgf_data"`.
 We next enable the *copy-on-replace* option of *SpectriPy* and make a
 subset of the data, still keeping the original `Spectra` object `s_mgf`.
 
-``` r
-
-#' R session:
-
-#' Enable copy-on-replace for MsBackendPy
-pyspec_copy_on_replace(TRUE)
-
-#' Make a subset of the original data and assign that to a different Spectra
-s_mgf_sub <- s_mgf[1:10]
-```
+\
+`#' R session:`\
+\
+`#' Enable copy-on-replace for MsBackendPy`\
+[`pyspec_copy_on_replace`](https://rformassspectrometry.github.io/SpectriPy/reference/pyspec_copy_on_replace.md)`(``TRUE``)`\
+\
+`#' Make a subset of the original data and assign that to a different Spectra`\
+`s_mgf_sub`` ``<-`` ``s_mgf``[``1``:``10``]`
 
 *SpectriPy* uses a *delayed* subset strategy keeping the index to the
 individual spectra in the `MsBackendPy`. Both `Spectra` objects however
 still reference the same original data in Python:
 
-``` r
-
-#' R session:
-
-#' Get the name of the asscociated Python variable
-s_mgf@backend@py_var
-```
+\
+`#' R session:`\
+\
+`#' Get the name of the asscociated Python variable`\
+`s_mgf``@``backend``@``py_var`
 
     [1] "mgf_data"
 
-``` r
-
-s_mgf_sub@backend@py_var
-```
+\
+`s_mgf_sub``@``backend``@``py_var`
 
     [1] "mgf_data"
 
-``` r
-
-#' The index to the spectrum objects in the Python list
-s_mgf@backend@i
-```
+\
+`#' The index to the spectrum objects in the Python list`\
+`s_mgf``@``backend``@``i`
 
       [1]   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18
      [19]  19  20  21  22  23  24  25  26  27  28  29  30  31  32  33  34  35  36
@@ -1034,32 +1017,26 @@ s_mgf@backend@i
      [73]  73  74  75  76  77  78  79  80  81  82  83  84  85  86  87  88  89  90
      [91]  91  92  93  94  95  96  97  98  99 100
 
-``` r
-
-s_mgf_sub@backend@i
-```
+\
+`s_mgf_sub``@``backend``@``i`
 
      [1]  1  2  3  4  5  6  7  8  9 10
 
 Next we assign/replace the retention times of the `s_mgf_sub` `Spectra`
 object.
 
-``` r
-
-#' R session:
-
-s_mgf_sub$rtime <- 1:10 + 0.1
-```
+\
+`#' R session:`\
+\
+`s_mgf_sub``$``rtime`` ``<-`` ``1``:``10`` ``+`` ``0.1`
 
 After this replacement operation, the `s_mgf_sub` `Spectra` object
 points to a **different** Python variable:
 
-``` r
-
-#' R session:
-
-s_mgf_sub@backend@py_var
-```
+\
+`#' R session:`\
+\
+`s_mgf_sub``@``backend``@``py_var`
 
     [1] "mgf_data_1"
 
@@ -1069,12 +1046,10 @@ or updating any of its data. Thus, the *original* `Spectra` object
 `s_mgf` points to a Python variable with the MS data in its original
 state:
 
-``` r
-
-#' R session:
-
-s_mgf@backend@py_var
-```
+\
+`#' R session:`\
+\
+`s_mgf``@``backend``@``py_var`
 
     [1] "mgf_data"
 
@@ -1085,12 +1060,10 @@ longer needed, i.e., if each `Spectra` object present in R points to its
 own Python variable, *copy-on-replace* should be disabled again to avoid
 multiple unnecessary copies of the data.
 
-``` r
-
-#' R session:
-
-pyspec_copy_on_replace(FALSE)
-```
+\
+`#' R session:`\
+\
+[`pyspec_copy_on_replace`](https://rformassspectrometry.github.io/SpectriPy/reference/pyspec_copy_on_replace.md)`(``FALSE``)`
 
 **To summarize**: use `pyspec_copy_on_replace(TRUE)` if you have
 multiple `Spectra` objects pointing to the same Python variable
@@ -1120,13 +1093,11 @@ function. These default variables can be accessed using the
 [`defaultSpectraVariableMapping()`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)
 function:
 
-``` r
-
-#' R session:
-
-#' List the *default* spectra variable mapping in R and python, respectively
-defaultSpectraVariableMapping()
-```
+\
+`#' R session:`\
+\
+`#' List the *default* spectra variable mapping in R and python, respectively`\
+[`defaultSpectraVariableMapping`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(``)`
 
                      precursorMz           precursorIntensity
                   "precursor_mz"        "precursor_intensity"
@@ -1167,16 +1138,14 @@ Several additional metadata variables, such as `"smiles"`, `"inchi"` or
 transfer also these, we create below a custom mapping adding in addition
 also a mapping for these 3 variables:
 
-``` r
-
-#' R session:
-
-#' Add mapping for additional spectra variables to the default mapping in R and
-#' python, respectively
-map <- c(defaultSpectraVariableMapping(), smiles = "smiles",
-         inchi = "inchi", name = "compound_name")
-map
-```
+\
+`#' R session:`\
+\
+`#' Add mapping for additional spectra variables to the default mapping in R and`\
+`#' python, respectively`\
+`map`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`defaultSpectraVariableMapping`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(``)``, smiles ``=`` ``"smiles"``,`\
+`         inchi ``=`` ``"inchi"``, name ``=`` ``"compound_name"``)`\
+`map`
 
                      precursorMz           precursorIntensity
                   "precursor_mz"        "precursor_intensity"
@@ -1197,14 +1166,12 @@ Such custom mapping can be passed with the parameter `mapping` to the
 [`rspec_to_pyspec()`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md))
 function which will then convert the full data to R.
 
-``` r
-
-#' R session:
-
-#' Convert the Python MS data structures to an R `Spectra`
-mgf_r <- pyspec_to_rspec(py_get_attr(py, "mgf_py"), mapping = map)
-spectraVariables(mgf_r)
-```
+\
+`#' R session:`\
+\
+`` #' Convert the Python MS data structures to an R `Spectra` ``\
+`mgf_r`` ``<-`` `[`pyspec_to_rspec`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(`[`py_get_attr`](https://rstudio.github.io/reticulate/reference/py_get_attr.html)`(``py``, ``"mgf_py"``)``, mapping ``=`` ``map``)`\
+[`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf_r``)`
 
      [1] "msLevel"                 "rtime"
      [3] "acquisitionNum"          "scanIndex"
@@ -1220,24 +1187,20 @@ spectraVariables(mgf_r)
 The respective metadata values have thus been added as new spectra
 variables to our `Spectra` object and can also be extracted:
 
-``` r
-
-#' R session:
-
-#' Show the first values for the spectra variable "name"
-mgf_r$name |>
-    head()
-```
+\
+`#' R session:`\
+\
+`#' Show the first values for the spectra variable "name"`\
+`mgf_r``$``name`` ``|>`\
+`    `[`head`](https://rdrr.io/r/utils/head.html)`(``)`
 
     [1] "Alternariol"         "Roxithromycin"       "O-Desmethyltramadol"
     [4] "O-Desmethyltramadol" "4-Aminoantipyrine"   "4-Aminoantipyrine"  
 
-``` r
-
-#' Show the first values for the spectra variable "inchi"
-mgf_r$inchi |>
-    head()
-```
+\
+`#' Show the first values for the spectra variable "inchi"`\
+`mgf_r``$``inchi`` ``|>`\
+`    `[`head`](https://rdrr.io/r/utils/head.html)`(``)`
 
     [1] "InChI=1S/C14H10O5/c1-6-2-7(15)5-11-12(6)9-3-8(16)4-10(17)13(9)14(18)19-11/h2-5,15-17H,1H3"
     [2] "InChI=1S/C41H76N2O15/c1-15-29-41(10,49)34(45)24(4)31(42-53-21-52-17-16-50-13)22(2)19-39(8,48)36(58-38-32(44)28(43(11)12)18-23(3)54-38)25(5)33(26(6)37(47)56-29)57-30-20-40(9,51-14)35(46)27(7)55-30/h22-30,32-36,38,44-46,48-49H,15-21H2,1-14H3/b42-31+/t22-,23-,24+,25+,26-,27+,28+,29-,30+,32-,33+,34-,35+,36-,38+,39-,40-,41-/m1/s1"
@@ -1253,13 +1216,11 @@ function. The
 [`spectraVariables()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)
 function lists all available columns:
 
-``` r
-
-#' R session:
-
-#' List available spectra variables
-spectraVariables(mgf)
-```
+\
+`#' R session:`\
+\
+`#' List available spectra variables`\
+[`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``)`
 
      [1] "msLevel"                 "rtime"
      [3] "acquisitionNum"          "scanIndex"
@@ -1275,14 +1236,12 @@ spectraVariables(mgf)
 
 We thus have already access to e.g. the `"inchi"` variable:
 
-``` r
-
-#' R session:
-
-#' Get the first entries from the inchi variable
-mgf$inchi |>
-    head()
-```
+\
+`#' R session:`\
+\
+`#' Get the first entries from the inchi variable`\
+`mgf``$``inchi`` ``|>`\
+`    `[`head`](https://rdrr.io/r/utils/head.html)`(``)`
 
     [1] "InChI=1S/C14H10O5/c1-6-2-7(15)5-11-12(6)9-3-8(16)4-10(17)13(9)14(18)19-11/h2-5,15-17H,1H3"
     [2] "InChI=1S/C41H76N2O15/c1-15-29-41(10,49)34(45)24(4)31(42-53-21-52-17-16-50-13)22(2)19-39(8,48)36(58-38-32(44)28(43(11)12)18-23(3)54-38)25(5)33(26(6)37(47)56-29)57-30-20-40(9,51-14)35(46)27(7)55-30/h22-30,32-36,38,44-46,48-49H,15-21H2,1-14H3/b42-31+/t22-,23-,24+,25+,26-,27+,28+,29-,30+,32-,33+,34-,35+,36-,38+,39-,40-,41-/m1/s1"
@@ -1297,18 +1256,16 @@ can however be used to rename variables. Below we add for example a
 mapping of the `matchms.Spectrum` metadata attribute `"pepmassint"` to
 the (core) variable `"precursorIntensity"` using the `MsBackendPy`:
 
-``` r
-
-#' R session:
-
-#' Add mapping for additional spectra variables to the `MsBackendPy`
-m <- defaultSpectraVariableMapping()
-m["precursorIntensity"] <- "pepmassint"
-spectraVariableMapping(mgf) <- m
-
-#' List available spectra variables
-spectraVariables(mgf)
-```
+\
+`#' R session:`\
+\
+`` #' Add mapping for additional spectra variables to the `MsBackendPy` ``\
+`m`` ``<-`` `[`defaultSpectraVariableMapping`](https://rformassspectrometry.github.io/SpectriPy/reference/conversion.md)`(``)`\
+`m``[``"precursorIntensity"``]`` ``<-`` ``"pepmassint"`\
+[`spectraVariableMapping`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html)`(``mgf``)`` ``<-`` ``m`\
+\
+`#' List available spectra variables`\
+[`spectraVariables`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``)`
 
      [1] "msLevel"                 "rtime"
      [3] "acquisitionNum"          "scanIndex"
@@ -1322,11 +1279,9 @@ spectraVariables(mgf)
     [19] "inchi"                   "smiles"
     [21] "title"                  
 
-``` r
-
-#' Get spectra data for two variables
-spectraData(mgf, c("precursorMz", "precursorIntensity"))
-```
+\
+`#' Get spectra data for two variables`\
+[`spectraData`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mgf``, `[`c`](https://rdrr.io/r/base/c.html)`(``"precursorMz"``, ``"precursorIntensity"``)``)`
 
     DataFrame with 100 rows and 2 columns
         precursorMz precursorIntensity
@@ -1375,28 +1330,35 @@ In R we can use the
 function that by default calculates the normalized dot product
 similarity between the compared spectra. The MS data from the mzML file
 was processed in Python. To use this data we first create a `Spectra`
-object with a `MsBackendPy` backend. For the MS data from the MGF file
-we re-use the `mgf` variable, which is also a `Spectra` with a
-`MsBackendPy` backend referencing the MS data imported and processed in
-Python.
+object with a `MsBackendPy` backend. For the *reference library* we use
+the MS2 spectra from the example MGF file (variable `mgf`). We then
+calculate the pairwise spectra similarity using the
+[`compareSpectra()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)
+function and the default normalized dot product similarity functions.
 
-``` r
-
-#' R session:
-
-#' Create a `Spectra` for the scaled MS data in Python
-mzml <- Spectra("mzml_py", source = MsBackendPy())
-
-#' Calculate the pairwise similarity between all spectra
-sim <- compareSpectra(mzml, mgf, tolerance = 0.1)
-dim(sim)
-```
+\
+`#' R session:`\
+\
+`` #' Create a `Spectra` for the scaled MS data in Python ``\
+`mzml`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``"mzml_py"``, source ``=`` `[`MsBackendPy`](https://rformassspectrometry.github.io/SpectriPy/reference/MsBackendPy.md)`(``)``)`\
+\
+`#' Calculate the pairwise similarity between all spectra`\
+`sim`` ``<-`` `[`compareSpectra`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``mzml``, ``mgf``, tolerance ``=`` ``0.1``)`\
+[`dim`](https://rdrr.io/r/base/dim.html)`(``sim``)`
 
     [1] 2243  100
 
 We can calculate the *Cosine Hungarian* similarity score in Python using
 the functionality from the *matchms* library. Here we use the *original*
-attributes available in Python, i.e. `mzml_py` and `mgf_py`.
+attributes available in Python, i.e., `mzml_py` and `mgf_py`. For the
+cosine similarity we disable the default cleaning and filtering which
+was introduced in *matchms* version 1.0 by setting parameters
+`noise_cutoff = 0` and `remove_precursor = False`. The calculations
+would fail because for some of the reference spectra in `mgf_py` no
+precursor m/z is available (hence the filter to remove precursor peaks
+and peaks with an m/z larger then the precursor m/z could not be
+applied). We would need to remove spectra without reported precursor m/z
+beforehand.
 
 ``` python
 #' Python session:
@@ -1405,159 +1367,132 @@ import matchms.similarity as mms_similarity
 
 #' Calculate similarity scores
 scores = matchms.calculate_scores(
-    mzml_py, mgf_py, mms_similarity.CosineHungarian(tolerance = 0.1))
+    mzml_py, mgf_py, mms_similarity.CosineHungarian(tolerance = 0.1,
+                                                    noise_cutoff = 0,
+                                                    remove_precursor = False))
 ```
 
-
     Calculating similarities:   0%|          | 0/2243 [00:00<?, ?it/s]
-    Calculating similarities:   0%|          | 1/2243 [00:00<32:35,  1.15it/s]
-    Calculating similarities:   1%|          | 20/2243 [00:00<01:20, 27.72it/s]
-    Calculating similarities:   2%|1         | 38/2243 [00:01<00:41, 52.97it/s]
-    Calculating similarities:   3%|2         | 57/2243 [00:01<00:27, 78.98it/s]
-    Calculating similarities:   3%|3         | 78/2243 [00:01<00:20, 106.37it/s]
-    Calculating similarities:   4%|4         | 96/2243 [00:01<00:17, 123.06it/s]
-    Calculating similarities:   5%|5         | 115/2243 [00:01<00:15, 139.55it/s]
-    Calculating similarities:   6%|5         | 134/2243 [00:01<00:13, 152.72it/s]
-    Calculating similarities:   7%|6         | 153/2243 [00:01<00:13, 159.71it/s]
-    Calculating similarities:   8%|7         | 172/2243 [00:01<00:12, 163.19it/s]
-    Calculating similarities:   8%|8         | 190/2243 [00:01<00:12, 165.55it/s]
-    Calculating similarities:   9%|9         | 208/2243 [00:02<00:12, 164.25it/s]
-    Calculating similarities:  10%|#         | 226/2243 [00:02<00:13, 145.92it/s]
-    Calculating similarities:  11%|#         | 242/2243 [00:02<00:21, 94.77it/s]
-    Calculating similarities:  12%|#1        | 262/2243 [00:02<00:17, 113.60it/s]
-    Calculating similarities:  13%|#2        | 281/2243 [00:02<00:15, 128.75it/s]
-    Calculating similarities:  13%|#3        | 298/2243 [00:02<00:14, 137.85it/s]
-    Calculating similarities:  14%|#3        | 314/2243 [00:02<00:13, 143.11it/s]
-    Calculating similarities:  15%|#4        | 332/2243 [00:03<00:12, 150.33it/s]
-    Calculating similarities:  16%|#5        | 349/2243 [00:03<00:12, 150.16it/s]
-    Calculating similarities:  16%|#6        | 365/2243 [00:03<00:12, 147.97it/s]
-    Calculating similarities:  17%|#6        | 381/2243 [00:03<00:12, 144.96it/s]
-    Calculating similarities:  18%|#7        | 398/2243 [00:03<00:12, 151.55it/s]
-    Calculating similarities:  19%|#8        | 418/2243 [00:03<00:11, 163.73it/s]
-    Calculating similarities:  19%|#9        | 435/2243 [00:03<00:11, 159.97it/s]
-    Calculating similarities:  20%|##        | 453/2243 [00:03<00:10, 164.51it/s]
-    Calculating similarities:  21%|##        | 470/2243 [00:03<00:11, 157.26it/s]
-    Calculating similarities:  22%|##1       | 486/2243 [00:04<00:11, 154.16it/s]
-    Calculating similarities:  23%|##2       | 505/2243 [00:04<00:10, 161.82it/s]
-    Calculating similarities:  23%|##3       | 524/2243 [00:04<00:10, 169.31it/s]
-    Calculating similarities:  24%|##4       | 545/2243 [00:04<00:09, 180.60it/s]
-    Calculating similarities:  25%|##5       | 568/2243 [00:04<00:08, 190.20it/s]
-    Calculating similarities:  26%|##6       | 589/2243 [00:04<00:08, 193.08it/s]
-    Calculating similarities:  27%|##7       | 609/2243 [00:04<00:08, 190.57it/s]
-    Calculating similarities:  28%|##8       | 629/2243 [00:04<00:08, 185.82it/s]
-    Calculating similarities:  29%|##9       | 651/2243 [00:04<00:08, 194.11it/s]
-    Calculating similarities:  30%|###       | 673/2243 [00:04<00:07, 200.06it/s]
-    Calculating similarities:  31%|###       | 694/2243 [00:05<00:07, 195.78it/s]
-    Calculating similarities:  32%|###1      | 714/2243 [00:05<00:08, 185.20it/s]
-    Calculating similarities:  33%|###2      | 733/2243 [00:05<00:08, 180.85it/s]
-    Calculating similarities:  34%|###3      | 752/2243 [00:05<00:08, 169.94it/s]
-    Calculating similarities:  34%|###4      | 770/2243 [00:05<00:08, 166.42it/s]
-    Calculating similarities:  35%|###5      | 787/2243 [00:05<00:09, 157.58it/s]
-    Calculating similarities:  36%|###5      | 803/2243 [00:05<00:09, 158.18it/s]
-    Calculating similarities:  37%|###6      | 821/2243 [00:05<00:08, 162.89it/s]
-    Calculating similarities:  37%|###7      | 838/2243 [00:05<00:08, 162.80it/s]
-    Calculating similarities:  38%|###8      | 855/2243 [00:06<00:08, 164.02it/s]
-    Calculating similarities:  39%|###8      | 872/2243 [00:06<00:08, 163.37it/s]
-    Calculating similarities:  40%|###9      | 891/2243 [00:06<00:08, 168.28it/s]
-    Calculating similarities:  40%|####      | 908/2243 [00:06<00:08, 163.16it/s]
-    Calculating similarities:  41%|####1     | 927/2243 [00:06<00:07, 170.15it/s]
-    Calculating similarities:  42%|####2     | 945/2243 [00:06<00:07, 168.08it/s]
-    Calculating similarities:  43%|####3     | 966/2243 [00:06<00:07, 178.06it/s]
-    Calculating similarities:  44%|####4     | 987/2243 [00:06<00:06, 183.33it/s]
-    Calculating similarities:  45%|####4     | 1006/2243 [00:06<00:06, 179.44it/s]
-    Calculating similarities:  46%|####5     | 1024/2243 [00:07<00:06, 177.51it/s]
-    Calculating similarities:  46%|####6     | 1042/2243 [00:07<00:07, 165.51it/s]
-    Calculating similarities:  47%|####7     | 1063/2243 [00:07<00:06, 174.13it/s]
-    Calculating similarities:  48%|####8     | 1081/2243 [00:07<00:06, 171.03it/s]
-    Calculating similarities:  49%|####8     | 1099/2243 [00:07<00:06, 171.14it/s]
-    Calculating similarities:  50%|####9     | 1117/2243 [00:07<00:07, 150.97it/s]
-    Calculating similarities:  51%|#####     | 1137/2243 [00:07<00:06, 163.14it/s]
-    Calculating similarities:  52%|#####1    | 1156/2243 [00:07<00:06, 168.78it/s]
-    Calculating similarities:  52%|#####2    | 1174/2243 [00:07<00:06, 170.34it/s]
-    Calculating similarities:  53%|#####3    | 1193/2243 [00:08<00:06, 174.34it/s]
-    Calculating similarities:  54%|#####4    | 1214/2243 [00:08<00:05, 184.39it/s]
-    Calculating similarities:  55%|#####5    | 1236/2243 [00:08<00:05, 191.24it/s]
-    Calculating similarities:  56%|#####5    | 1256/2243 [00:08<00:05, 189.91it/s]
-    Calculating similarities:  57%|#####6    | 1276/2243 [00:08<00:05, 189.42it/s]
-    Calculating similarities:  58%|#####7    | 1296/2243 [00:08<00:04, 190.55it/s]
-    Calculating similarities:  59%|#####8    | 1316/2243 [00:08<00:05, 183.04it/s]
-    Calculating similarities:  60%|#####9    | 1335/2243 [00:08<00:04, 182.02it/s]
-    Calculating similarities:  60%|######    | 1354/2243 [00:08<00:04, 183.37it/s]
-    Calculating similarities:  61%|######1   | 1374/2243 [00:09<00:04, 185.02it/s]
-    Calculating similarities:  62%|######2   | 1393/2243 [00:09<00:04, 178.07it/s]
-    Calculating similarities:  63%|######2   | 1413/2243 [00:09<00:04, 181.84it/s]
-    Calculating similarities:  64%|######3   | 1432/2243 [00:09<00:04, 183.63it/s]
-    Calculating similarities:  65%|######4   | 1451/2243 [00:09<00:04, 174.04it/s]
-    Calculating similarities:  65%|######5   | 1469/2243 [00:09<00:04, 171.55it/s]
-    Calculating similarities:  66%|######6   | 1487/2243 [00:09<00:04, 169.03it/s]
-    Calculating similarities:  67%|######7   | 1505/2243 [00:09<00:04, 170.27it/s]
-    Calculating similarities:  68%|######7   | 1523/2243 [00:09<00:04, 170.04it/s]
-    Calculating similarities:  69%|######8   | 1541/2243 [00:09<00:04, 170.63it/s]
-    Calculating similarities:  70%|######9   | 1559/2243 [00:10<00:03, 172.11it/s]
-    Calculating similarities:  70%|#######   | 1577/2243 [00:10<00:03, 171.31it/s]
-    Calculating similarities:  71%|#######1  | 1595/2243 [00:10<00:03, 170.73it/s]
-    Calculating similarities:  72%|#######2  | 1615/2243 [00:10<00:03, 178.61it/s]
-    Calculating similarities:  73%|#######2  | 1633/2243 [00:10<00:03, 176.37it/s]
-    Calculating similarities:  74%|#######3  | 1651/2243 [00:10<00:03, 175.02it/s]
-    Calculating similarities:  74%|#######4  | 1670/2243 [00:10<00:03, 177.86it/s]
-    Calculating similarities:  75%|#######5  | 1688/2243 [00:10<00:03, 177.14it/s]
-    Calculating similarities:  76%|#######6  | 1708/2243 [00:10<00:02, 181.27it/s]
-    Calculating similarities:  77%|#######7  | 1728/2243 [00:11<00:02, 184.41it/s]
-    Calculating similarities:  78%|#######7  | 1747/2243 [00:11<00:02, 179.24it/s]
-    Calculating similarities:  79%|#######8  | 1765/2243 [00:11<00:02, 178.59it/s]
-    Calculating similarities:  79%|#######9  | 1783/2243 [00:11<00:02, 172.54it/s]
-    Calculating similarities:  80%|########  | 1801/2243 [00:11<00:02, 170.35it/s]
-    Calculating similarities:  81%|########1 | 1819/2243 [00:11<00:02, 171.32it/s]
-    Calculating similarities:  82%|########1 | 1837/2243 [00:11<00:02, 161.29it/s]
-    Calculating similarities:  83%|########2 | 1854/2243 [00:11<00:02, 141.57it/s]
-    Calculating similarities:  83%|########3 | 1869/2243 [00:11<00:02, 143.18it/s]
-    Calculating similarities:  84%|########4 | 1889/2243 [00:12<00:02, 155.63it/s]
-    Calculating similarities:  85%|########5 | 1908/2243 [00:12<00:02, 164.46it/s]
-    Calculating similarities:  86%|########5 | 1925/2243 [00:12<00:02, 150.21it/s]
-    Calculating similarities:  87%|########6 | 1944/2243 [00:12<00:01, 159.12it/s]
-    Calculating similarities:  87%|########7 | 1962/2243 [00:12<00:01, 163.99it/s]
-    Calculating similarities:  88%|########8 | 1982/2243 [00:12<00:01, 173.61it/s]
-    Calculating similarities:  89%|########9 | 2002/2243 [00:12<00:01, 180.96it/s]
-    Calculating similarities:  90%|######### | 2023/2243 [00:12<00:01, 186.97it/s]
-    Calculating similarities:  91%|#########1| 2043/2243 [00:12<00:01, 189.28it/s]
-    Calculating similarities:  92%|#########1| 2063/2243 [00:13<00:00, 191.18it/s]
-    Calculating similarities:  93%|#########2| 2083/2243 [00:13<00:00, 191.02it/s]
-    Calculating similarities:  94%|#########3| 2103/2243 [00:13<00:00, 186.53it/s]
-    Calculating similarities:  95%|#########4| 2122/2243 [00:13<00:00, 187.20it/s]
-    Calculating similarities:  95%|#########5| 2142/2243 [00:13<00:00, 189.59it/s]
-    Calculating similarities:  96%|#########6| 2162/2243 [00:13<00:00, 189.89it/s]
-    Calculating similarities:  97%|#########7| 2182/2243 [00:13<00:00, 192.45it/s]
-    Calculating similarities:  98%|#########8| 2202/2243 [00:13<00:00, 191.82it/s]
-    Calculating similarities:  99%|#########9| 2222/2243 [00:13<00:00, 183.38it/s]
-    Calculating similarities: 100%|#########9| 2241/2243 [00:13<00:00, 182.67it/s]
-    Calculating similarities: 100%|##########| 2243/2243 [00:13<00:00, 160.47it/s]
+    Calculating similarities:   0%|          | 1/2243 [00:01<41:58,  1.12s/it]
+    Calculating similarities:   1%|1         | 26/2243 [00:01<01:16, 28.96it/s]
+    Calculating similarities:   2%|2         | 51/2243 [00:01<00:36, 59.50it/s]
+    Calculating similarities:   4%|3         | 79/2243 [00:01<00:22, 95.40it/s]
+    Calculating similarities:   5%|4         | 104/2243 [00:01<00:17, 124.03it/s]
+    Calculating similarities:   6%|5         | 131/2243 [00:01<00:13, 154.21it/s]
+    Calculating similarities:   7%|6         | 157/2243 [00:01<00:11, 177.15it/s]
+    Calculating similarities:   8%|8         | 182/2243 [00:01<00:10, 192.00it/s]
+    Calculating similarities:   9%|9         | 207/2243 [00:01<00:10, 202.20it/s]
+    Calculating similarities:  10%|#         | 231/2243 [00:02<00:10, 190.67it/s]
+    Calculating similarities:  11%|#1        | 253/2243 [00:02<00:12, 165.48it/s]
+    Calculating similarities:  12%|#2        | 278/2243 [00:02<00:10, 185.11it/s]
+    Calculating similarities:  13%|#3        | 301/2243 [00:02<00:09, 195.99it/s]
+    Calculating similarities:  14%|#4        | 324/2243 [00:02<00:09, 203.64it/s]
+    Calculating similarities:  16%|#5        | 348/2243 [00:02<00:08, 211.26it/s]
+    Calculating similarities:  17%|#6        | 371/2243 [00:02<00:09, 200.78it/s]
+    Calculating similarities:  18%|#7        | 394/2243 [00:02<00:08, 207.94it/s]
+    Calculating similarities:  19%|#8        | 420/2243 [00:03<00:08, 221.43it/s]
+    Calculating similarities:  20%|#9        | 443/2243 [00:03<00:08, 221.89it/s]
+    Calculating similarities:  21%|##        | 466/2243 [00:03<00:08, 217.22it/s]
+    Calculating similarities:  22%|##1       | 488/2243 [00:03<00:08, 215.77it/s]
+    Calculating similarities:  23%|##2       | 514/2243 [00:03<00:07, 226.43it/s]
+    Calculating similarities:  24%|##4       | 540/2243 [00:03<00:07, 235.50it/s]
+    Calculating similarities:  25%|##5       | 568/2243 [00:03<00:06, 247.81it/s]
+    Calculating similarities:  26%|##6       | 594/2243 [00:03<00:06, 250.66it/s]
+    Calculating similarities:  28%|##7       | 620/2243 [00:03<00:06, 251.23it/s]
+    Calculating similarities:  29%|##8       | 647/2243 [00:03<00:06, 254.07it/s]
+    Calculating similarities:  30%|###       | 675/2243 [00:04<00:06, 260.27it/s]
+    Calculating similarities:  31%|###1      | 702/2243 [00:04<00:06, 254.72it/s]
+    Calculating similarities:  32%|###2      | 728/2243 [00:04<00:06, 247.29it/s]
+    Calculating similarities:  34%|###3      | 753/2243 [00:04<00:06, 234.95it/s]
+    Calculating similarities:  35%|###4      | 777/2243 [00:04<00:06, 226.57it/s]
+    Calculating similarities:  36%|###5      | 800/2243 [00:04<00:06, 218.64it/s]
+    Calculating similarities:  37%|###6      | 824/2243 [00:04<00:06, 223.17it/s]
+    Calculating similarities:  38%|###7      | 848/2243 [00:04<00:06, 225.71it/s]
+    Calculating similarities:  39%|###8      | 871/2243 [00:04<00:06, 225.57it/s]
+    Calculating similarities:  40%|###9      | 895/2243 [00:05<00:05, 227.27it/s]
+    Calculating similarities:  41%|####      | 918/2243 [00:05<00:05, 226.35it/s]
+    Calculating similarities:  42%|####2     | 943/2243 [00:05<00:05, 232.40it/s]
+    Calculating similarities:  43%|####3     | 970/2243 [00:05<00:05, 240.58it/s]
+    Calculating similarities:  44%|####4     | 995/2243 [00:05<00:05, 239.72it/s]
+    Calculating similarities:  45%|####5     | 1019/2243 [00:05<00:05, 238.89it/s]
+    Calculating similarities:  47%|####6     | 1043/2243 [00:05<00:05, 228.99it/s]
+    Calculating similarities:  48%|####7     | 1069/2243 [00:05<00:04, 237.59it/s]
+    Calculating similarities:  49%|####8     | 1093/2243 [00:05<00:05, 229.14it/s]
+    Calculating similarities:  50%|####9     | 1117/2243 [00:06<00:05, 209.69it/s]
+    Calculating similarities:  51%|#####1    | 1144/2243 [00:06<00:04, 224.59it/s]
+    Calculating similarities:  52%|#####2    | 1168/2243 [00:06<00:04, 228.35it/s]
+    Calculating similarities:  53%|#####3    | 1192/2243 [00:06<00:04, 231.57it/s]
+    Calculating similarities:  54%|#####4    | 1219/2243 [00:06<00:04, 242.05it/s]
+    Calculating similarities:  56%|#####5    | 1245/2243 [00:06<00:04, 246.01it/s]
+    Calculating similarities:  57%|#####6    | 1271/2243 [00:06<00:03, 247.55it/s]
+    Calculating similarities:  58%|#####7    | 1298/2243 [00:06<00:03, 252.24it/s]
+    Calculating similarities:  59%|#####9    | 1324/2243 [00:06<00:03, 244.15it/s]
+    Calculating similarities:  60%|######    | 1350/2243 [00:06<00:03, 247.93it/s]
+    Calculating similarities:  61%|######1   | 1376/2243 [00:07<00:03, 247.79it/s]
+    Calculating similarities:  62%|######2   | 1401/2243 [00:07<00:03, 243.41it/s]
+    Calculating similarities:  64%|######3   | 1428/2243 [00:07<00:03, 249.18it/s]
+    Calculating similarities:  65%|######4   | 1453/2243 [00:07<00:03, 239.01it/s]
+    Calculating similarities:  66%|######5   | 1477/2243 [00:07<00:03, 232.30it/s]
+    Calculating similarities:  67%|######6   | 1501/2243 [00:07<00:03, 232.36it/s]
+    Calculating similarities:  68%|######7   | 1525/2243 [00:07<00:03, 232.21it/s]
+    Calculating similarities:  69%|######9   | 1550/2243 [00:07<00:02, 235.91it/s]
+    Calculating similarities:  70%|#######   | 1575/2243 [00:07<00:02, 236.77it/s]
+    Calculating similarities:  71%|#######1  | 1599/2243 [00:07<00:02, 235.24it/s]
+    Calculating similarities:  72%|#######2  | 1624/2243 [00:08<00:02, 237.19it/s]
+    Calculating similarities:  73%|#######3  | 1648/2243 [00:08<00:02, 234.84it/s]
+    Calculating similarities:  75%|#######4  | 1673/2243 [00:08<00:02, 235.84it/s]
+    Calculating similarities:  76%|#######5  | 1699/2243 [00:08<00:02, 240.53it/s]
+    Calculating similarities:  77%|#######6  | 1724/2243 [00:08<00:02, 230.70it/s]
+    Calculating similarities:  78%|#######7  | 1748/2243 [00:08<00:02, 220.88it/s]
+    Calculating similarities:  79%|#######8  | 1771/2243 [00:08<00:02, 221.69it/s]
+    Calculating similarities:  80%|########  | 1795/2243 [00:08<00:01, 224.68it/s]
+    Calculating similarities:  81%|########1 | 1819/2243 [00:08<00:01, 228.65it/s]
+    Calculating similarities:  82%|########2 | 1842/2243 [00:09<00:01, 211.66it/s]
+    Calculating similarities:  83%|########3 | 1864/2243 [00:09<00:01, 194.03it/s]
+    Calculating similarities:  84%|########4 | 1890/2243 [00:09<00:01, 209.59it/s]
+    Calculating similarities:  85%|########5 | 1914/2243 [00:09<00:01, 214.42it/s]
+    Calculating similarities:  86%|########6 | 1936/2243 [00:09<00:01, 210.68it/s]
+    Calculating similarities:  87%|########7 | 1961/2243 [00:09<00:01, 220.10it/s]
+    Calculating similarities:  89%|########8 | 1987/2243 [00:09<00:01, 229.61it/s]
+    Calculating similarities:  90%|########9 | 2014/2243 [00:09<00:00, 240.00it/s]
+    Calculating similarities:  91%|######### | 2041/2243 [00:09<00:00, 246.45it/s]
+    Calculating similarities:  92%|#########2| 2067/2243 [00:10<00:00, 250.29it/s]
+    Calculating similarities:  93%|#########3| 2093/2243 [00:10<00:00, 252.08it/s]
+    Calculating similarities:  94%|#########4| 2119/2243 [00:10<00:00, 248.71it/s]
+    Calculating similarities:  96%|#########5| 2145/2243 [00:10<00:00, 250.87it/s]
+    Calculating similarities:  97%|#########6| 2171/2243 [00:10<00:00, 251.69it/s]
+    Calculating similarities:  98%|#########7| 2198/2243 [00:10<00:00, 255.39it/s]
+    Calculating similarities:  99%|#########9| 2224/2243 [00:10<00:00, 244.97it/s]
+    Calculating similarities: 100%|##########| 2243/2243 [00:10<00:00, 208.41it/s]
 
 ``` python
 
 #' Extract similarity scores
-sim = scores.to_array()["CosineHungarian_score"]
+sim = scores.to_array("score")
 ```
 
-Alternatively, we can also directly use any `Spectra` object from R as
-the data is converted automatically when accessed from Python. We can
-for example use `r.mzml` instead of `mzml_py` in the call above, which
-converts the `Spectra` object `mzml` in R to Python before calculating
-the similarities.
+Alternatively to the variables available in Python, we could also
+directly use any `Spectra` object from R as the data is converted
+automatically when accessed from Python. We can for example use `r.mzml`
+instead of `mzml_py` in the call above, which converts the `Spectra`
+object `mzml` in R to Python before calculating the similarities.
 
-We can also directly compare the scores calculated using the two
-different algorithms.
+We next compare the similarity scores calculated using the two different
+algorithms.
 
-``` r
-
-#' R session:
-
-#' Plot the similarity scores against each other
-plot(sim, py$sim, pch = 21, col = "#000000ce", bg = "#00000060",
-     xlab = "Dot product", ylab = "Cosine Hungarian")
-grid()
-```
+\
+`#' R session:`\
+\
+`#' Plot the similarity scores against each other`\
+[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``sim``, ``py``$``sim``, pch ``=`` ``21``, col ``=`` ``"#000000ce"``, bg ``=`` ``"#00000060"``,`\
+`     xlab ``=`` ``"Dot product"``, ylab ``=`` ``"Cosine Hungarian"``)`\
+[`grid`](https://rdrr.io/r/graphics/grid.html)`(``)`
 
 ![](SpectriPy_files/figure-html/compare%20dot%20product%20vs%20Cosine%20Hungarian-1.png)
+
+Similarities calculated with the cosine Hungarian method are generally
+larger than those calculated with the normalized dot product for the
+present data set.
 
 ### Summary
 
@@ -1612,20 +1547,18 @@ also section [Section 5.1](#sec-comments) for general comments.
 
 ## Session information
 
-``` r
+\
+`#' R session:`\
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-#' R session:
-
-sessionInfo()
-```
-
-    R version 4.6.0 (2026-04-24)
+    R Under development (unstable) (2026-12-03 r91024)
     Platform: x86_64-pc-linux-gnu
-    Running under: Ubuntu 24.04.4 LTS
+    Running under: Ubuntu 26.04.1 LTS
 
     Matrix products: default
     BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
-    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 
     locale:
      [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C
@@ -1643,33 +1576,33 @@ sessionInfo()
     [8] base
 
     other attached packages:
-    [1] MsBackendMgf_1.21.0 MsDataHub_1.13.0    SpectriPy_1.3.0
-    [4] reticulate_1.46.0   Spectra_1.23.0      BiocParallel_1.47.0
-    [7] S4Vectors_0.51.1    BiocGenerics_0.59.0 generics_0.1.4
+    [1] MsBackendMgf_1.23.0 MsDataHub_1.15.0    SpectriPy_1.5.1
+    [4] reticulate_1.47.0   Spectra_1.25.1      BiocParallel_1.49.0
+    [7] S4Vectors_0.53.1    BiocGenerics_0.61.1 generics_0.1.4
 
     loaded via a namespace (and not attached):
-     [1] KEGGREST_1.53.0        xfun_0.57              httr2_1.2.2
-     [4] Biobase_2.73.1         lattice_0.22-9         vctrs_0.7.3
-     [7] tools_4.6.0            curl_7.1.0             parallel_4.6.0
-    [10] tibble_3.3.1           AnnotationDbi_1.75.0   RSQLite_3.52.0
-    [13] cluster_2.1.8.2        blob_1.3.0             pkgconfig_2.0.3
-    [16] Matrix_1.7-5           data.table_1.18.4      dbplyr_2.5.2
-    [19] lifecycle_1.0.5        stringr_1.6.0          compiler_4.6.0
-    [22] Biostrings_2.81.1      BiocStyle_2.41.0       Seqinfo_1.3.0
-    [25] codetools_0.2-20       ncdf4_1.24             clue_0.3-68
-    [28] snakecase_0.11.1       htmltools_0.5.9        yaml_2.3.12
-    [31] crayon_1.5.3           pillar_1.11.1          MASS_7.3-65
-    [34] cachem_1.1.0           MetaboCoreUtils_1.21.1 ExperimentHub_3.3.0
-    [37] AnnotationHub_4.1.0    tidyselect_1.2.1       digest_0.6.39
-    [40] stringi_1.8.7          purrr_1.2.2            dplyr_1.2.1
-    [43] BiocVersion_3.24.0     fastmap_1.2.0          grid_4.6.0
-    [46] cli_3.6.6              magrittr_2.0.5         withr_3.0.2
-    [49] filelock_1.0.3         rappdirs_0.3.4         bit64_4.8.0
-    [52] XVector_0.53.0         httr_1.4.8             rmarkdown_2.31
-    [55] bit_4.6.0              otel_0.2.0             png_0.1-9
-    [58] memoise_2.0.1          evaluate_1.0.5         knitr_1.51
-    [61] IRanges_2.47.0         BiocFileCache_3.3.0    rlang_1.2.0
-    [64] Rcpp_1.1.1-1.1         glue_1.8.1             DBI_1.3.0
-    [67] mzR_2.47.0             BiocManager_1.30.27    jsonlite_2.0.0
-    [70] R6_2.6.1               fs_2.1.0               ProtGenerics_1.45.0
-    [73] MsCoreUtils_1.25.3    
+     [1] KEGGREST_1.55.0        xfun_0.63              httr2_1.3.0
+     [4] Biobase_2.75.1         lattice_0.23-1         vctrs_0.7.3
+     [7] tools_4.7.0            curl_8.2.0             parallel_4.7.0
+    [10] tibble_3.3.1           AnnotationDbi_1.77.1   RSQLite_3.54.1
+    [13] cluster_2.1.8.3        blob_1.3.0             BiocBaseUtils_1.17.0
+    [16] pkgconfig_2.0.3        Matrix_1.7-7           data.table_1.18.6.1
+    [19] dbplyr_2.6.0           lifecycle_1.0.5        stringr_1.6.0
+    [22] compiler_4.7.0         Biostrings_2.83.1      BiocStyle_2.43.0
+    [25] Seqinfo_1.5.0          codetools_0.2-20       ncdf4_1.24
+    [28] clue_0.3-68            snakecase_0.11.1       htmltools_0.5.9
+    [31] yaml_2.3.12            crayon_1.5.3           pillar_1.11.1
+    [34] MASS_7.3-66            cachem_1.1.0           MetaboCoreUtils_1.23.0
+    [37] ExperimentHub_3.5.0    AnnotationHub_4.5.0    tidyselect_1.2.1
+    [40] digest_0.6.39          stringi_1.8.9          purrr_1.2.2
+    [43] dplyr_1.2.1            BiocVersion_3.25.1     fastmap_1.2.0
+    [46] grid_4.7.0             cli_3.6.6              magrittr_2.0.5
+    [49] withr_3.0.3            filelock_1.0.3         rappdirs_0.3.4
+    [52] bit64_4.8.6            XVector_0.55.0         httr_1.4.9
+    [55] rmarkdown_2.32         bit_4.6.0              otel_0.3.0
+    [58] png_0.1-9              memoise_2.0.1          evaluate_1.0.5
+    [61] knitr_1.52             IRanges_2.49.0         BiocFileCache_3.5.0
+    [64] rlang_1.3.0            Rcpp_1.1.2             glue_1.8.1
+    [67] DBI_1.4.0              mzR_2.49.0             BiocManager_1.30.27
+    [70] jsonlite_2.0.0         R6_2.6.1               fs_2.1.0
+    [73] ProtGenerics_1.47.0    MsCoreUtils_1.27.0    

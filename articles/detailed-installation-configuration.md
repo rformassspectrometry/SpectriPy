@@ -27,12 +27,10 @@ required Python libraries (i.e., *matchms*, *spectrum_utils* and
 
 Installation of the package using:
 
-``` r
-
-#' R session:
-install.packages("BiocManager")
-BiocManager::install("SpectriPy")
-```
+\
+`#' R session:`\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"SpectriPy"``)`
 
 should work on most systems. See also section [*Fixing package
 installation or loading
@@ -66,13 +64,11 @@ environment variables for R. In the example below, we set the variable
 using [`Sys.setenv()`](https://rdrr.io/r/base/Sys.setenv.html)
 **before** the *SpectriPy* or *reticulate* libraries are loaded:
 
-``` r
-
-#' R session:
-
-Sys.setenv(RETICULATE_PYTHON_ENV="<path-to-the-virtualenv-with-libraries>")
-library(SpectriPy)
-```
+\
+`#' R session:`\
+\
+[`Sys.setenv`](https://rdrr.io/r/base/Sys.setenv.html)`(``RETICULATE_PYTHON_ENV``=``"<path-to-the-virtualenv-with-libraries>"``)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SpectriPy`](https://github.com/RforMassSpectrometry/SpectriPy)`)`
 
 The [`Sys.setenv()`](https://rdrr.io/r/base/Sys.setenv.html) call can
 also be added to a *.Rprofile* file to automatically set the
@@ -107,25 +103,21 @@ Bioconductor is available. There are good reasons for using
 [`BiocManager::install()`](https://bioconductor.github.io/BiocManager/reference/install.html)
 for managing Bioconductor resources.
 
-``` r
-
-#' R session:
-
-if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")
-BiocManager::install(version = "3.21")
-```
+\
+`#' R session:`\
+\
+`if`` ``(``!`[`require`](https://rdrr.io/r/base/library.html)`(`[`"BiocManager"`](https://bioconductor.github.io/BiocManager/)`, quietly ``=`` ``TRUE``)``)`\
+`    `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``version ``=`` ``"3.21"``)`
 
 #### Installing *SpectriPy*
 
 *SpectriPy* can be installed through Bioconductor:
 
-``` r
-
-#' R session:
-
-BiocManager::install("SpectriPy")
-```
+\
+`#' R session:`\
+\
+`BiocManager``::`[`install`](https://bioconductor.github.io/BiocManager/reference/install.html)`(``"SpectriPy"``)`
 
 #### Check installation completed
 
@@ -135,19 +127,15 @@ entering the following commands.
 This command loads the *SpectriPy* package, if correct installed.
 `py_availble()` should return `TRUE`.
 
-``` r
-
-#' R session:
-
-library(SpectriPy)
-```
+\
+`#' R session:`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SpectriPy`](https://github.com/RforMassSpectrometry/SpectriPy)`)`
 
     Loading required package: reticulate
 
-``` r
-
-py_available()
-```
+\
+[`py_available`](https://rstudio.github.io/reticulate/reference/py_available.html)`(``)`
 
     [1] TRUE
 
@@ -408,20 +396,18 @@ documentation.
 
 ## Session information
 
-``` r
+\
+`#' R session:`\
+\
+[`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-#' R session:
-
-sessionInfo()
-```
-
-    R version 4.6.0 (2026-04-24)
+    R Under development (unstable) (2026-12-03 r91024)
     Platform: x86_64-pc-linux-gnu
-    Running under: Ubuntu 24.04.4 LTS
+    Running under: Ubuntu 26.04.1 LTS
 
     Matrix products: default
     BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3
-    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 
     locale:
      [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C
@@ -438,19 +424,19 @@ sessionInfo()
     [1] stats     graphics  grDevices utils     datasets  methods   base
 
     other attached packages:
-    [1] SpectriPy_1.3.0   reticulate_1.46.0
+    [1] SpectriPy_1.5.1   reticulate_1.47.0
 
     loaded via a namespace (and not attached):
-     [1] Spectra_1.23.0         cli_3.6.6              knitr_1.51
-     [4] rlang_1.2.0            xfun_0.57              ProtGenerics_1.45.0
-     [7] otel_0.2.0             png_0.1-9              generics_0.1.4
-    [10] data.table_1.18.4      jsonlite_2.0.0         clue_0.3-68
-    [13] S4Vectors_0.51.1       htmltools_0.5.9        stats4_4.6.0
-    [16] rmarkdown_2.31         grid_4.6.0             snakecase_0.11.1
-    [19] evaluate_1.0.5         MASS_7.3-65            fastmap_1.2.0
-    [22] yaml_2.3.12            IRanges_2.47.0         MsCoreUtils_1.25.3
-    [25] cluster_2.1.8.2        compiler_4.6.0         codetools_0.2-20
-    [28] fs_2.1.0               Rcpp_1.1.1-1.1         MetaboCoreUtils_1.21.1
-    [31] BiocParallel_1.47.0    lattice_0.22-9         digest_0.6.39
-    [34] parallel_4.6.0         Matrix_1.7-5           withr_3.0.2
-    [37] tools_4.6.0            BiocGenerics_0.59.0   
+     [1] Spectra_1.25.1         cli_3.6.6              knitr_1.52
+     [4] rlang_1.3.0            xfun_0.63              ProtGenerics_1.47.0
+     [7] otel_0.3.0             png_0.1-9              generics_0.1.4
+    [10] data.table_1.18.6.1    jsonlite_2.0.0         clue_0.3-68
+    [13] S4Vectors_0.53.1       htmltools_0.5.9        stats4_4.7.0
+    [16] rmarkdown_2.32         grid_4.7.0             snakecase_0.11.1
+    [19] evaluate_1.0.5         MASS_7.3-66            fastmap_1.2.0
+    [22] yaml_2.3.12            IRanges_2.49.0         MsCoreUtils_1.27.0
+    [25] cluster_2.1.8.3        compiler_4.7.0         codetools_0.2-20
+    [28] fs_2.1.0               Rcpp_1.1.2             MetaboCoreUtils_1.23.0
+    [31] BiocParallel_1.49.0    lattice_0.23-1         digest_0.6.39
+    [34] parallel_4.7.0         Matrix_1.7-7           withr_3.0.3
+    [37] tools_4.7.0            BiocGenerics_0.61.1   

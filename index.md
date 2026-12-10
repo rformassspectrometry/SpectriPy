@@ -49,11 +49,9 @@ package. *SpectriPy*’s Python library management uses the
 function introduced in *reticulate* version 1.41 and should hence work
 on most system without problems. To install *SpectriPy*:
 
-``` r
-
-install.packages("BiocManager")
-BiocManager("SpectriPy")
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"BiocManager"``)`\
+`BiocManager``(``"SpectriPy"``)`
 
 In addition it is possible to install the Python libraries manually
 (e.g., for the system Python version) and specify the version of Python
@@ -90,13 +88,11 @@ See the extensive documentation for the use of *SpectriPy*:
 
 TLDR:
 
-``` r
-
-#' R session:
-
-library(Spectra)
-library(SpectriPy)
-```
+\
+`#' R session:`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`Spectra`](https://github.com/RforMassSpectrometry/Spectra)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SpectriPy`](https://github.com/RforMassSpectrometry/SpectriPy)`)`
 
 ## Example: Spectra similarity calculations using `matchms`
 
@@ -109,67 +105,61 @@ parameter `CosineGreedyParam` from the *matchms* Python package.
 
 1.  We create some simple example spectra.
 
-``` r
-
-#' R session:
-
-library(Spectra)
-library(SpectriPy)
-
-#' Create a Spectra object with two MS2 spectra for Caffeine.
-caf <- DataFrame(
-    msLevel = c(2L, 2L),
-    name = "Caffeine",
-    precursorMz = c(195.0877, 195.0877)
-)
-caf$intensity <- list(
-    c(340.0, 416, 2580, 412),
-    c(388.0, 3270, 85, 54, 10111))
-caf$mz <- list(
-    c(135.0432, 138.0632, 163.0375, 195.0880),
-    c(110.0710, 138.0655, 138.1057, 138.1742, 195.0864))
-caf <- Spectra(caf)
-
-#' Create a Spectra object with two MS2 spectra for 1-Methylhistidine
-mhd <- DataFrame(
-    msLevel = c(2L, 2L),
-    precursorMz = c(170.0924, 170.0924),
-    id = c("HMDB0000001", "HMDB0000001"),
-    name = c("1-Methylhistidine", "1-Methylhistidine"))
-mhd$mz <- list(
-    c(109.2, 124.2, 124.5, 170.16, 170.52),
-    c(83.1, 96.12, 97.14, 109.14, 124.08, 125.1, 170.16))
-mhd$intensity <- list(
-    c(3.407, 47.494, 3.094, 100.0, 13.240),
-    c(6.685, 4.381, 3.022, 16.708, 100.0, 4.565, 40.643))
-mhd <- Spectra(mhd)
-```
+\
+`#' R session:`\
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`Spectra`](https://github.com/RforMassSpectrometry/Spectra)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`SpectriPy`](https://github.com/RforMassSpectrometry/SpectriPy)`)`\
+\
+`#' Create a Spectra object with two MS2 spectra for Caffeine.`\
+`caf`` ``<-`` `[`DataFrame`](https://rdrr.io/pkg/S4Vectors/man/DataFrame-class.html)`(`\
+`    msLevel ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2L``, ``2L``)``,`\
+`    name ``=`` ``"Caffeine"``,`\
+`    precursorMz ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``195.0877``, ``195.0877``)`\
+`)`\
+`caf``$``intensity`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``340.0``, ``416``, ``2580``, ``412``)``,`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``388.0``, ``3270``, ``85``, ``54``, ``10111``)``)`\
+`caf``$``mz`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``135.0432``, ``138.0632``, ``163.0375``, ``195.0880``)``,`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``110.0710``, ``138.0655``, ``138.1057``, ``138.1742``, ``195.0864``)``)`\
+`caf`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``caf``)`\
+\
+`#' Create a Spectra object with two MS2 spectra for 1-Methylhistidine`\
+`mhd`` ``<-`` `[`DataFrame`](https://rdrr.io/pkg/S4Vectors/man/DataFrame-class.html)`(`\
+`    msLevel ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2L``, ``2L``)``,`\
+`    precursorMz ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``170.0924``, ``170.0924``)``,`\
+`    id ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"HMDB0000001"``, ``"HMDB0000001"``)``,`\
+`    name ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"1-Methylhistidine"``, ``"1-Methylhistidine"``)``)`\
+`mhd``$``mz`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``109.2``, ``124.2``, ``124.5``, ``170.16``, ``170.52``)``,`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``83.1``, ``96.12``, ``97.14``, ``109.14``, ``124.08``, ``125.1``, ``170.16``)``)`\
+`mhd``$``intensity`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``3.407``, ``47.494``, ``3.094``, ``100.0``, ``13.240``)``,`\
+`    `[`c`](https://rdrr.io/r/base/c.html)`(``6.685``, ``4.381``, ``3.022``, ``16.708``, ``100.0``, ``4.565``, ``40.643``)``)`\
+`mhd`` ``<-`` `[`Spectra`](https://rdrr.io/pkg/Spectra/man/Spectra.html)`(``mhd``)`
 
 2.  We calculate pairwise similarities between all spectra defined above
     and those of caffeine using *Spectra*’s built-in
     [`compareSpectra()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)
     function.
 
-``` r
-
-#' R session:
-
-all <- c(caf, mhd)
-res_r <- compareSpectra(all, caf)
-res_r
-```
+\
+`#' R session:`\
+\
+`all`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``caf``, ``mhd``)`\
+`res_r`` ``<-`` `[`compareSpectra`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html)`(``all``, ``caf``)`\
+`res_r`
 
 3.  We calculate the similarity using the *CosineGreedy* function from
     *matchms*, changing the `tolerance` to a value of `0.05` (instead of
     the default `0.1`).
 
-``` r
-
-#' R session:
-
-res <- compareSpectriPy(all, caf, param = CosineGreedy(tolerance = 0.05))
-res
-```
+\
+`#' R session:`\
+\
+`res`` ``<-`` `[`compareSpectriPy`](https://rformassspectrometry.github.io/SpectriPy/reference/compareSpectriPy.md)`(``all``, ``caf``, param ``=`` `[`CosineGreedy`](https://rformassspectrometry.github.io/SpectriPy/reference/compareSpectriPy.md)`(``tolerance ``=`` ``0.05``)``)`\
+`res`
 
 As a result
 [`compareSpectriPy()`](https://rformassspectrometry.github.io/SpectriPy/reference/compareSpectriPy.md)

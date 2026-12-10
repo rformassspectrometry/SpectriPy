@@ -244,6 +244,13 @@ backend, it is retrieved in its **current** state. If for example data
 was transformed or metadata added or removed in the Python object, it
 immediately affects the `Spectra` object in R.
 
+Missing values in R (i.e., `NA` values) are represented in Python by
+`None`. Hence, a `Spectra` object with missing values for the precursor
+m/z will result in warnings when converting to *matchms* `Spectrum`
+objects. For the conversion from Python to R, `None` values for
+`Spectrum` metadata fields are converted to `NA` values for the
+respective spectra variable in R.
+
 ## Python metadata names *vs* spectra variables
 
 The *matchms* library in Python supports arbitrary metadata assigned to
@@ -296,7 +303,7 @@ the backend.
   `spectraVariableMapping`, and available in `data`, are converted and
   stored in Python. Also note that, for efficiency reasons, core spectra
   variables (those listed by
-  [`Spectra::coreSpectraVariables()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html))
+  [`Spectra::coreSpectraVariables()`](https://rdrr.io/pkg/Spectra/man/spectraData.html))
   defined with `spectraVariableMapping` but that have only missing
   values, are ignored. Parameter `pythonLibrary` must be used to specify
   the Python library representing the MS data in Python. It can be
@@ -379,7 +386,7 @@ the backend.
   retrieves available spectra variables, which include the names of all
   metadata attributes in the `matchms.Spectrum` objects and the *core*
   spectra variables
-  [`Spectra::coreSpectraVariables()`](https://rdrr.io/pkg/ProtGenerics/man/protgenerics.html).
+  [`Spectra::coreSpectraVariables()`](https://rdrr.io/pkg/Spectra/man/spectraData.html).
 
 - [`spectraVariableMapping()`](https://rdrr.io/pkg/Spectra/man/spectraVariableMapping.html):
   get the currently defined mapping for
@@ -439,14 +446,17 @@ library(Spectra)
 #> The following objects are masked from ‘package:stats’:
 #> 
 #>     IQR, mad, sd, var, xtabs
+#> The following object is masked from ‘package:utils’:
+#> 
+#>     data
 #> The following objects are masked from ‘package:base’:
 #> 
 #>     Filter, Find, Map, Position, Reduce, anyDuplicated, aperm, append,
 #>     as.data.frame, basename, cbind, colnames, dirname, do.call,
 #>     duplicated, eval, evalq, get, grep, grepl, is.unsorted, lapply,
 #>     mapply, match, mget, order, paste, pmax, pmax.int, pmin, pmin.int,
-#>     rank, rbind, rownames, sapply, saveRDS, table, tapply, unique,
-#>     unsplit, which.max, which.min
+#>     rank, rbind, rownames, sapply, saveRDS, scale, sequence, table,
+#>     tapply, transform, unique, unsplit, which.max, which.min
 #> 
 #> Attaching package: ‘S4Vectors’
 #> The following object is masked from ‘package:utils’:
@@ -515,7 +525,7 @@ s_2
 #> MSn data (Spectra) with 100 spectra in a MsBackendPy backend:
 #> Data stored in the "s_p2" variable in Python
 #> Processing:
-#>  Switch backend from MsBackendMgf to MsBackendPy [Tue May 12 06:49:50 2026] 
+#>  Switch backend from MsBackendMgf to MsBackendPy [Thu Dec 10 07:33:55 2026] 
 
 ## This moved the data from R to Python, storing it in a Python variable
 ## with the name `s_p2`. The resulting `s_2` is thus a `Spectra` object

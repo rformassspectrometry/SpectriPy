@@ -1,5 +1,17 @@
 # Changelog
 
+## SpectriPy 1.5
+
+### Changes in 1.5.1
+
+- Use/support/require *matchms* version 1.0.
+- `CosineGreedy` and `CosineHungarian`, `ModifiedCosineGreedy`,
+  `ModifiedCosineHungarian` and `NeutralLossesCosine` gain parameters
+  `noise_cutoff`, `remove_precursor` and `offset_to_precursor`
+  introduced in *matchms* version 1.0.
+- [`filterSpectriPy()`](https://rformassspectrometry.github.io/SpectriPy/reference/filterSpectriPy.md)
+  uses the new *matchms.spectra_processor* functionality.
+
 ## SpectriPy 1.1
 
 ### Changes in 1.1.8
