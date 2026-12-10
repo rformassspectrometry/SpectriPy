@@ -58,6 +58,7 @@ test_that("filterSpectriPy,Spectra,select_by_intensity works", {
     expect_true(all(intensity(res)[[4L]] > 17 & intensity(res)[[4L]] < 300))
     expect_equal(msLevel(s_all), msLevel(res))
     expect_equal(rtime(s_all), rtime(res))
+    expect_equal(precursorMz(s_all), precursorMz(res))
 })
 
 ## select_by_mz

@@ -92,6 +92,13 @@ See the individual function's documentation for more details.
 Function to convert R Spectra objects into a Python list of matchms Spectrum
 objects using the \code{reticulate} package.
 }
+\note{
+Missing values in R (i.e., \code{NA} values) are represented in Python by \code{None}.
+Hence, a \code{Spectra} object with missing values for the precursor m/z will
+result in warnings when converting to \emph{matchms} \code{Spectrum} objects. For the
+conversion from Python to R, \code{None} values for \code{Spectrum} metadata fields
+are converted to \code{NA} values for the respective spectra variable in R.
+}
 \section{Translation of MS data objects}{
 
 
@@ -156,7 +163,7 @@ spectra variables and Python metadata names for the \emph{matchms} library.
 mapping as a named character vector, with names
 representing the names of the spectra variables in R and elements the
 respective names of the spectra metadata in Python.
-Use \code{\link[Spectra:spectraData]{Spectra::spectraVariables()}} on the \code{Spectra} object that should
+Use \code{\link[Spectra:spectraVariables]{Spectra::spectraVariables()}} on the \code{Spectra} object that should
 be converted with \code{r_to_py()} to list all available spectra variables.
 \code{r_to_py()} and \code{py_to_r()} for MS data structures will use this default
 mapping.

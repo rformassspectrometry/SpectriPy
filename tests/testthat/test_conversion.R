@@ -52,18 +52,24 @@ test_that("spectraVariableMapping, spectraVariableMapping<- works", {
 
 test_that(".single_rspec_to_pyspec works", {
     res <- .single_rspec_to_pyspec(sps[1L])
-    expect_true(is(res, "matchms.Spectrum.Spectrum"))
+    expect_true(is(res, "matchms.spectrum.Spectrum"))
     expect_true(all(.SPECTRA_2_MATCHMS %in% names(res$metadata)))
     expect_equal(sps$mz[[1L]], as.vector(py_to_r(res$mz)))
     expect_equal(sps$intensity[[1L]], as.vector(py_to_r(res$intensities)))
     expect_equal(sps$rtime[1L], py_to_r(res$metadata["retention_time"]))
     expect_equal(sps$msLevel[1L], py_to_r(res$metadata["ms_level"]))
-    expect_equal(sps$precursorMz[1L], py_to_r(res$metadata["precursor_mz"]))
+    ## with matchms version 1.0 precursor m/z is NULL not NA if not set.
+    expect_null(py_to_r(res$metadata["precursor_mz"]))
 
     res <- .single_rspec_to_pyspec(sps[2L], character())
     expect_equal(sps$mz[[2L]], as.vector(py_to_r(res$mz)))
     expect_equal(sps$intensity[[2L]], as.vector(py_to_r(res$intensities)))
     expect_equal(names(res$metadata), character())
+
+    tmp <- sps
+    tmp$precursorMz <- 123.4
+    res <- .single_rspec_to_pyspec(tmp[1L])
+    expect_equal(py_to_r(res$metadata["precursor_mz"]), 123.4)
 })
 
 test_that(".rspec_to_matchms_pyspec works", {
@@ -157,7 +163,9 @@ test_that("rspec_to_pyspec works", {
     expect_equal(msLevel(sps)[1], py_to_r(res[0]$metadata$ms_level))
     expect_equal(msLevel(sps)[2], py_to_r(res[1]$metadata$ms_level))
     expect_equal(msLevel(sps)[3], py_to_r(res[2]$metadata$ms_level))
-    expect_equal(precursorMz(sps)[1], py_to_r(res[0]$metadata$precursor_mz))
+    ## since matchms 1.0 missing precursor m/z values are None in Python,
+    ## which is R NULL
+    expect_equal(NULL, py_to_r(res[0]$metadata$precursor_mz))
 
     ## mapping only specific spectra variables.
     sps$new_col <- c(9, 3, 1)
@@ -177,7 +185,7 @@ test_that("rspec_to_pyspec works", {
     res <- r_to_py(s)
     expect_equal(sort(names(res[0]$metadata)),
                  c("precursor_mz", "retention_time"))
-    expect_equal(py_to_r(res[0]$metadata$precursor_mz), NA_real_)
+    expect_equal(py_to_r(res[0]$metadata$precursor_mz), NULL)
     ## It's a bit odd - a retention time of NA is converted to a NULL
     expect_equal(py_to_r(res[0]$metadata$retention_time), NULL)
 
@@ -213,8 +221,8 @@ test_that(".py_matchms_spectrum_spectra_data works", {
     expect_equal(res$msLevel, sps$msLevel[2])
     expect_equal(res$rtime, sps$rtime[2])
     expect_equal(res$precursorCharge, sps$precursorCharge[2])
-    expect_equal(res$precursorMz, sps$precursorMz[2],
-                 tolerance = SPECTRUM_UTILS_TOLERANCE)
+    ## if unset, precursor m/z are returned as logical `NA`.
+    expect_equal(res$precursorMz, NA)
     expect_equal(res$precursorIntensity, sps$precursorIntensity[2])
     expect_equal(res$collisionEnergy, sps$collisionEnergy[2])
 
@@ -226,6 +234,15 @@ test_that(".py_matchms_spectrum_spectra_data works", {
     res <- .py_matchms_spectrum_spectra_data(p[[1]], mapping = character())
     expect_equal(colnames(res), "msLevel")
     expect_equal(res$msLevel, NA_integer_)
+
+    ## Set precursorMz and see if we get the correct numbers back.
+    tmp <- sps
+    tmp$precursorMz <- 123.4
+    p <- r_to_py(tmp)
+    res <- .py_matchms_spectrum_spectra_data(p[[1]])
+    expect_equal(res$msLevel, tmp$msLevel[2L])
+    expect_equal(res$rtime, tmp$rtime[2L])
+    expect_equal(res$precursorMz, tmp$precursorMz[2L])
 })
 
 test_that(".py_matchms_spectrum_peaks_data works", {
@@ -264,12 +281,14 @@ test_that("pyspec_to_rspec and .single_pyspec_to_rspec work", {
     expect_equal(peaksData(res), peaksData(sps[1L]))
     expect_equal(res$msLevel, sps[1L]$msLevel)
     expect_equal(res$rtime, sps[1L]$rtime)
+    expect_equal(res$precursorMz, NA_real_)
 
     res <- pyspec_to_rspec(p)
     expect_s4_class(res, "Spectra")
     expect_equal(peaksData(res), peaksData(sps))
     expect_equal(res$msLevel, sps$msLevel)
     expect_equal(res$rtime, sps$rtime)
+    expect_equal(res$precursorMz, c(NA_real_, NA_real_, NA_real_))
 
     res2 <- pyspec_to_rspec(py_to_r(p))
     expect_s4_class(res2, "Spectra")
@@ -285,6 +304,24 @@ test_that("pyspec_to_rspec and .single_pyspec_to_rspec work", {
     res <- .single_pyspec_to_rspec(p[1L], mapping = character())
     expect_true(is.na(res$rtime))
     expect_true(is.na(res$msLevel))
+
+    ## With precursor m/z
+    tmp <- sps
+    tmp$precursorMz <- c(1.2, 2.3, 3.4)
+    p <- r_to_py(tmp)
+    res <- pyspec_to_rspec(p[0])
+    expect_s4_class(res, "Spectra")
+    expect_equal(peaksData(res), peaksData(sps[1L]))
+    expect_equal(res$msLevel, sps[1L]$msLevel)
+    expect_equal(res$rtime, sps[1L]$rtime)
+    expect_equal(res$precursorMz, 1.2)
+
+    res <- pyspec_to_rspec(p)
+    expect_s4_class(res, "Spectra")
+    expect_equal(peaksData(res), peaksData(sps))
+    expect_equal(res$msLevel, sps$msLevel)
+    expect_equal(res$rtime, sps$rtime)
+    expect_equal(res$precursorMz, tmp$precursorMz)
 
     ## spectrum_utils
     map <- spectraVariableMapping("spectrum_utils")

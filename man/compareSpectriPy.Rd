@@ -12,21 +12,52 @@
 \alias{compareSpectriPy,Spectra,missing,CosineGreedy-method}
 \title{Spectra similarity calculations using Python's matchms library}
 \usage{
-CosineGreedy(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+CosineGreedy(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-CosineHungarian(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+CosineHungarian(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-ModifiedCosine(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosine(tolerance = 0.1, mz_power = 0, intensity_power = 1, ...)
 
-ModifiedCosineHungarian(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosineHungarian(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
-ModifiedCosineGreedy(tolerance = 0.1, mz_power = 0, intensity_power = 1)
+ModifiedCosineGreedy(
+  tolerance = 0.1,
+  mz_power = 0,
+  intensity_power = 1,
+  noise_cutoff = 0.01,
+  remove_precursor = TRUE,
+  offset_to_precursor = -1.6
+)
 
 NeutralLossesCosine(
   tolerance = 0.1,
   mz_power = 0,
   intensity_power = 1,
-  ignore_peaks_above_precursor = TRUE
+  noise_cutoff = 0.01,
+  ignore_peaks_above_precursor = TRUE,
+  remove_precursor = ignore_peaks_above_precursor,
+  offset_to_precursor = -1.6
 )
 
 \S4method{compareSpectriPy}{Spectra,Spectra,CosineGreedy}(x, y, param, ...)
@@ -44,9 +75,25 @@ not depend on the m/z ratios.}
 \item{intensity_power}{\code{numeric(1)}: the power to raise intensity to in the
 cosine function. The default is 1.}
 
+\item{noise_cutoff}{\code{numeric(1)} with the minimum relative intensity for a
+peak to be considered. Default is \code{noise_cutoff = 0.01}.}
+
+\item{remove_precursor}{\code{logical(1)} whether to remove
+peaks with m/z values larger than the precursor m/z (plus
+\code{offset_to_precursor}). Default is \code{remove_precursor = TRUE}.}
+
+\item{offset_to_precursor}{\code{numeric(1)} defining the
+offset to add to the precursor m/z when removing peaks (see parameter
+\code{remove_precursor}). Defaults to \code{offset_to_precursor = -1.6}.}
+
+\item{...}{ignored.}
+
 \item{ignore_peaks_above_precursor}{For \code{NeutralLossesCosine()}:
-\code{logical(1)}: if \code{TRUE} (the default), peaks with m/z values larger than
-the precursor m/z are ignored.}
+\strong{deprecated} \code{logical(1)}: if \code{TRUE} (the default), peaks with m/z
+values larger than the precursor m/z are ignored. This parameter is
+replaced with \code{remove_precursor}. The value of parameter
+\code{ignore_peaks_above_precursor} is passed to the \code{remove_precursor}
+parameter.}
 
 \item{x}{A \code{\link[Spectra:Spectra]{Spectra::Spectra()}} object.}
 
@@ -56,8 +103,6 @@ spectra similarities are calculated between all spectra in \code{x}.}
 \item{param}{One of the parameter classes listed above (such as
 \code{CosineGreedy}) defining the similarity scoring function in Python
 and its parameters.}
-
-\item{...}{ignored.}
 }
 \value{
 \code{compareSpectriPy()} Returns a \code{numeric} matrix with the scores,
@@ -86,13 +131,16 @@ notably faster, but does occasionally deviate slightly from a fully correct
 solution (as with the \code{CosineHungarian} algorithm). In practice this
 will rarely affect similarity scores notably, in particular for smaller
 tolerances. The algorithm can be configured with parameters \code{tolerance},
-\code{mz_power} and \code{intensity_power} (see parameter description for more
-details). See also
+\code{mz_power} and \code{intensity_power}, \code{noise_cutoff}, \code{remove_precursor} and
+\code{offset_to_precursor} (see parameter description for more details). The
+last 3 parameters were introduced with \emph{matchms} version 1.0.
+See also
 \href{https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineGreedy.html}{matchms CosineGreedy} for more information.
 \item \code{CosineHungarian()}: calculate the \emph{cosine similarity score} as with
 \code{CosineGreedy}, but using the Hungarian algorithm to find the best
 matching peaks between the compared spectra. The algorithm can be
-configured with parameters \code{tolerance}, \code{mz_power} and \code{intensity_power}
+configured with parameters \code{tolerance}, \code{mz_power} and \code{intensity_power},
+\code{noise_cutoff}, \code{remove_precursor} and \code{offset_to_precursor}
 (see parameter description for more details). See also
 \href{https://matchms.readthedocs.io/en/latest/api/matchms.similarity.CosineHungarian.html}{matchms CosingHungarian} for more information.
 \item \code{ModifiedCosineGreedy()}: calculate an approximate modified cosine score;
