@@ -32,6 +32,13 @@
 #'
 #' See the individual function's documentation for more details.
 #'
+#' @note
+#'
+#' Missing values in R (i.e., `NA` values) are represented in Python by `None`.
+#' Hence, a `Spectra` object with missing values for the precursor m/z will
+#' result in warnings when converting to *matchms* `Spectrum` objects. For the
+#' conversion from Python to R, `None` values for `Spectrum` metadata fields
+#' are converted to `NA` values for the respective spectra variable in R.
 #'
 #' @section Translation of MS data objects:
 #'
@@ -493,7 +500,12 @@ rspec_to_pyspec <- function(x, mapping = spectraVariableMapping(),
 
 #' Function to extract the metadata from a (**single**) `matchms.Spectrum`
 #' object. This function can be used in a loop over a `list` of objects to
-#' create a `Spectra` from it.
+#' create a `Spectra` from it. The function gets the metadata of each
+#' `matchms.Spectrum` and extracts values for metadata fields from `mapping`
+#' that exist in the metadata. If a metadata field exists, but it's value is
+#' a Python `None` (i.e., a `NULL` in R), an `NA` is returned instead for that
+#' field. This `logical` `NA` needs then to be converted to the correct data
+#' type by the upstream function.
 #'
 #' @param x `matchms.Spectrum`.
 #'
@@ -508,7 +520,9 @@ rspec_to_pyspec <- function(x, mapping = spectraVariableMapping(),
         map <- mapping[mapping %in% names(pl)]
         if (length(map)) {
             ## would be nice to be able to call list(pl.items())
-            res <- lapply(map, function(z) py_to_r(pl[z]))
+            res <- lapply(map, function(z) {
+                if (length(a <- py_to_r(pl[z]))) a else NA
+            })
             base::as.data.frame(res[lengths(res) > 0])
         } else data.frame(msLevel = NA_integer_)
     }
@@ -588,6 +602,9 @@ rspec_to_pyspec <- function(x, mapping = spectraVariableMapping(),
         be@spectraData <- .py_matchms_spectrum_spectra_data(
             x, mapping = mapping)
         be@spectraData$dataStorage <- "<memory>"
+        if ("precursorMz" %in% colnames(be@spectraData) &&
+            !is.numeric(be@spectraData$precursorMz))
+            be@spectraData$precursorMz <- as.numeric(be@spectraData$precursorMz)
         be@peaksData <- list(.py_matchms_spectrum_peaks_data(x))
         Spectra(be)
     }
@@ -613,7 +630,7 @@ rspec_to_pyspec <- function(x, mapping = spectraVariableMapping(),
 pyspec_to_rspec <- function(x, mapping = spectraVariableMapping(),
                             pythonLibrary = c("matchms", "spectrum_utils")) {
     pythonLibrary <- match.arg(pythonLibrary)
-    if (is(x, "matchms.Spectrum.Spectrum"))
+    if (is(x, "matchms.spectrum.Spectrum"))
         return(.single_pyspec_to_rspec(x, mapping = mapping))
     be <- MsBackendMemory()
     orig_mapping <- spectraVariableMapping()
@@ -635,6 +652,8 @@ pyspec_to_rspec <- function(x, mapping = spectraVariableMapping(),
     ## into list. pandas.DataFrame can not be easily created unfortunately.
     sdta <- as.data.frame(rbindlist(ITER(x, SFUN, simplify = FALSE),
                                     use.names = TRUE, fill = TRUE))
+    if ("precursorMz" %in% colnames(sdta) && !is.numeric(sdta$precursorMz))
+        sdta$precursorMz <- as.numeric(sdta$precursorMz)
     sdta$dataStorage <- "<memory>"
     ## Ensure correct data type for core variables.
     csv <- coreSpectraVariables()

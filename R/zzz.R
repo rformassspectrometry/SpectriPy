@@ -6,7 +6,7 @@ matchms_filtering <- NULL
 spectrum_utils <- NULL
 
 ## Required Python libraries
-.PY_PKGS <- c(matchms = "matchms>=0.32",
+.PY_PKGS <- c(matchms = "matchms>=1.0.0",
               spectrum_utils = "spectrum_utils>=0.3.2",
               numpy = "numpy>=2.2.0")
 

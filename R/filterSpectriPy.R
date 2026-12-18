@@ -9,7 +9,7 @@
 #' `remove_peaks_around_precursor_mz()`, and `normalize_intensities()`
 #' functions of the Python
 #' [matchms.filtering](https://matchms.readthedocs.io/en/latest/api/matchms.filtering.html)
-#' module.
+#' module along with the *matchms.filtering.spectra_processor* module.
 #'
 #' Selection and configuration of the algorithm can be performed with one of
 #' the parameter objects (equivalent to *matchms*' function names):
@@ -254,28 +254,28 @@ setMethod(
 #'
 #' @noRd
 setMethod("py_fun", "select_by_intensity", function(object) {
-    matchms_filtering$SpectrumProcessor$create_partial_function(
+    matchms_filtering$spectra_processor$create_partial_function(
         matchms_filtering$select_by_intensity,
         py_dict(c("intensity_from", "intensity_to"),
                 c(object@intensity_from, object@intensity_to)))
 })
 
 setMethod("py_fun", "select_by_mz", function(object) {
-    matchms_filtering$SpectrumProcessor$create_partial_function(
+    matchms_filtering$spectra_processor$create_partial_function(
         matchms_filtering$select_by_mz,
         py_dict(c("mz_from", "mz_to"),
                 c(object@mz_from, object@mz_to)))
 })
 
 setMethod("py_fun", "remove_peaks_around_precursor_mz", function(object) {
-    matchms_filtering$SpectrumProcessor$create_partial_function(
+    matchms_filtering$spectra_processor$create_partial_function(
         matchms_filtering$remove_peaks_around_precursor_mz,
         py_dict(c("mz_tolerance"),
                 c(object@mz_tolerance)))
 })
 
 setMethod("py_fun", "normalize_intensities", function(object) {
-    matchms_filtering$SpectrumProcessor$create_partial_function(
+    matchms_filtering$spectra_processor$create_partial_function(
         matchms_filtering$normalize_intensities)
 })
 
@@ -297,13 +297,11 @@ setMethod("py_fun", "normalize_intensities", function(object) {
 #' @author Thomas Naake, Johannes Rainer
 .filter_spectra_python <- function(x, param,
                                    mapping = spectraVariableMapping()) {
-    ## handle empty input
     if (!length(x))
         return(Spectra())
-
-    proc <- matchms_filtering$SpectrumProcessor$SpectrumProcessor(
-        r_to_py(list(py_fun(param))))
+    proc <- matchms_filtering$spectra_processor$SpectraProcessor(
+           r_to_py(list(py_fun(param))))
     pyspec_to_rspec(
-        proc$process_spectra(rspec_to_pyspec(x, mapping = mapping))[0],
+        proc$process_spectra(rspec_to_pyspec(x, mapping = mapping)),
         mapping = mapping)
 }

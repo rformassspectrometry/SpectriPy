@@ -181,6 +181,12 @@ the variable in Python. Thus, each time MS data is requested from the
 backend, it is retrieved in its \strong{current} state.
 If for example data was transformed or metadata added or removed in the
 Python object, it immediately affects the \code{Spectra} object in R.
+
+Missing values in R (i.e., \code{NA} values) are represented in Python by \code{None}.
+Hence, a \code{Spectra} object with missing values for the precursor m/z will
+result in warnings when converting to \emph{matchms} \code{Spectrum} objects. For the
+conversion from Python to R, \code{None} values for \code{Spectrum} metadata fields
+are converted to \code{NA} values for the respective spectra variable in R.
 }
 \section{Python metadata names \emph{vs} spectra variables}{
 
@@ -227,7 +233,7 @@ translated between R and Python. For \code{backendInitialize()} with parameter
 \code{data} provided, only the variables defined by \code{spectraVariableMapping},
 and available in \code{data}, are converted and stored in Python. Also note
 that, for efficiency reasons, core spectra variables (those listed by
-\code{\link[Spectra:spectraData]{Spectra::coreSpectraVariables()}}) defined with \code{spectraVariableMapping}
+\code{\link[Spectra:coreSpectraVariables]{Spectra::coreSpectraVariables()}}) defined with \code{spectraVariableMapping}
 but that have only missing values, are ignored.
 Parameter \code{pythonLibrary} must be used to specify the Python library
 representing the MS data in Python. It can be either
@@ -286,7 +292,7 @@ This is only supported if the Python \emph{matchms} library is used, the
 \emph{spectrum_utils} library does not support arbitrary spectra names.
 \item \code{spectraVariables()}: retrieves available spectra variables, which include
 the names of all metadata attributes in the \code{matchms.Spectrum} objects
-and the \emph{core} spectra variables \code{\link[Spectra:spectraData]{Spectra::coreSpectraVariables()}}.
+and the \emph{core} spectra variables \code{\link[Spectra:coreSpectraVariables]{Spectra::coreSpectraVariables()}}.
 \item \code{spectraVariableMapping()}: get the currently defined mapping for
 \code{spectraVariables()} of the backend.
 \item \verb{spectraVariableMapping<-}: replaces the \code{spectraVariableMapping} of the

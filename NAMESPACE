@@ -30,32 +30,38 @@ exportMethods(spectraVariableMapping)
 importFrom(IRanges,NumericList)
 importFrom(MsCoreUtils,vapply1l)
 importFrom(S4Vectors,DataFrame)
-importFrom(Spectra,MsBackendMemory)
-importFrom(Spectra,coreSpectraVariables)
-importFrom(Spectra,fillCoreSpectraVariables)
-importFrom(Spectra,spectrapply)
+importFrom(Spectra,
+  MsBackendMemory,
+  coreSpectraVariables,
+  fillCoreSpectraVariables,
+  spectrapply
+)
 importFrom(data.table,rbindlist)
-importFrom(methods,"slot<-")
-importFrom(methods,as)
-importFrom(methods,is)
-importFrom(methods,new)
-importFrom(reticulate,import)
-importFrom(reticulate,iterate)
-importFrom(reticulate,np_array)
-importFrom(reticulate,py)
-importFrom(reticulate,py_available)
-importFrom(reticulate,py_config)
-importFrom(reticulate,py_del_attr)
-importFrom(reticulate,py_dict)
-importFrom(reticulate,py_eval)
-importFrom(reticulate,py_get_attr)
-importFrom(reticulate,py_has_attr)
-importFrom(reticulate,py_list_attributes)
-importFrom(reticulate,py_require)
-importFrom(reticulate,py_run_string)
-importFrom(reticulate,py_set_attr)
-importFrom(reticulate,py_to_r)
-importFrom(reticulate,r_to_py)
+importFrom(methods,
+  "slot<-",
+  as,
+  is,
+  new
+)
+importFrom(reticulate,
+  import,
+  iterate,
+  np_array,
+  py,
+  py_available,
+  py_config,
+  py_del_attr,
+  py_dict,
+  py_eval,
+  py_get_attr,
+  py_has_attr,
+  py_list_attributes,
+  py_require,
+  py_run_string,
+  py_set_attr,
+  py_to_r,
+  r_to_py
+)
 importFrom(snakecase,to_snake_case)
 importMethodsFrom(ProtGenerics,"intensity<-")
 importMethodsFrom(ProtGenerics,"mz<-")

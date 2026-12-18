@@ -1,3 +1,9 @@
+# SpectriPy 1.4
+
+## Changes in 1.4.1
+
+- Support and adapt to *matchms* version 1.0.
+
 # SpectriPy 1.1
 
 ## Changes in 1.1.8

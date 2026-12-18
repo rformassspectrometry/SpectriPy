@@ -81,6 +81,12 @@
 #' If for example data was transformed or metadata added or removed in the
 #' Python object, it immediately affects the `Spectra` object in R.
 #'
+#' Missing values in R (i.e., `NA` values) are represented in Python by `None`.
+#' Hence, a `Spectra` object with missing values for the precursor m/z will
+#' result in warnings when converting to *matchms* `Spectrum` objects. For the
+#' conversion from Python to R, `None` values for `Spectrum` metadata fields
+#' are converted to `NA` values for the respective spectra variable in R.
+#'
 #' @section `MsBackendPy` methods:
 #'
 #' The `MsBackendPy` supports all methods defined by the [Spectra::MsBackend()]

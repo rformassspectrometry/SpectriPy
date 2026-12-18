@@ -58,7 +58,7 @@ using the \code{select_by_intensity()}, \code{select_by_mz()},
 \code{remove_peaks_around_precursor_mz()}, and \code{normalize_intensities()}
 functions of the Python
 \href{https://matchms.readthedocs.io/en/latest/api/matchms.filtering.html}{matchms.filtering}
-module.
+module along with the \emph{matchms.filtering.spectra_processor} module.
 
 Selection and configuration of the algorithm can be performed with one of
 the parameter objects (equivalent to \emph{matchms}' function names):
@@ -88,7 +88,7 @@ spectra variables should be transferred/converted between R and Python.
 See also examples below for more information.
 
 The \code{\link[Spectra:Spectra]{Spectra::Spectra()}} object returned by \code{filterSpectriPy()} will
-\strong{always} use an in-memory backend (i.e. the \code{\link[Spectra:MsBackend]{Spectra::MsBackendMemory()}}),
+\strong{always} use an in-memory backend (i.e. the \code{\link[Spectra:MsBackendMemory]{Spectra::MsBackendMemory()}}),
 independently of the backend used by the backend used by the input
 \code{Spectra}.
 }
@@ -147,8 +147,8 @@ res$name
 }
 \seealso{
 \itemize{
-\item \code{\link[Spectra:filterMsLevel]{Spectra::filterIntensity()}}, \code{\link[Spectra:filterMsLevel]{Spectra::filterMzRange()}},
-\code{\link[Spectra:addProcessing]{Spectra::scalePeaks()}} in the \code{Spectra} package for pure R
+\item \code{\link[Spectra:filterIntensity]{Spectra::filterIntensity()}}, \code{\link[Spectra:filterMzRange]{Spectra::filterMzRange()}},
+\code{\link[Spectra:scalePeaks]{Spectra::scalePeaks()}} in the \code{Spectra} package for pure R
 implementations of filtering/processing calculations.
 \item \code{\link[=rspec_to_pyspec]{rspec_to_pyspec()}} or \code{\link[=pyspec_to_rspec]{pyspec_to_rspec()}} for the functions used to
 translated the MS data between R and Python.
